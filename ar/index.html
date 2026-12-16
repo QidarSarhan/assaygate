@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>تتبّع معلومات الرمز إلى أسطر المصدر · AssayGate</title>
+<meta name="description" content="استكشف ملفًا خياليًا لرمز رقمي وتعرّف على طريقة تسجيل أسطر المصدر والإشارات والثغرات في الأدلة المحلية.">
+<meta property="og:title" content="تتبّع معلومات الرمز إلى أسطر المصدر · AssayGate">
+<meta property="og:description" content="استكشف ملفًا خياليًا لرمز رقمي وتعرّف على طريقة تسجيل أسطر المصدر والإشارات والثغرات في الأدلة المحلية.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/mark.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script defer src="../assets/site.js"></script>
+<link rel="canonical" href="https://qidarsarhan.github.io/assaygate/ar/">
+<meta property="og:url" content="https://qidarsarhan.github.io/assaygate/ar/">
+<link rel="alternate" hreflang="en" href="https://qidarsarhan.github.io/assaygate/">
+<link rel="alternate" hreflang="ar" href="https://qidarsarhan.github.io/assaygate/ar/">
+<link rel="alternate" hreflang="x-default" href="https://qidarsarhan.github.io/assaygate/">
+<meta property="og:image" content="https://qidarsarhan.github.io/assaygate/social-card.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://qidarsarhan.github.io/assaygate/social-card.svg">
+</head>
+<body id="top">
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<header><div class="wrap mast">
+<a class="brand" href="index.html"><img src="../assets/mark.svg" width="39" height="39" alt="">AssayGate</a>
+<nav aria-label="التنقل الرئيسي">
+<a href="index.html#demo">التجربة</a>
+<a href="walkthrough.html">الشرح التطبيقي</a>
+<a href="play/index.html">اللعبة</a>
+<a href="index.html#install">التثبيت</a>
+</nav>
+<a class="locale" href="../index.html" lang="en" hreflang="en">English</a>
+</div></header>
+<main id="main"><section class="hero wrap" id="demo">
+<div><span class="eyebrow">بحث في رمز رقمي واحد</span>
+<h1>تتبّع المعلومة إلى مصدرها<br>أو اكتشف ما ينقصها من <em>أدلة.</em></h1>
+<p class="lead">يحوّل AssayGate ملف JSON محليًا إلى تقرير بحثي. استكشف ثلاثة بنود من المثال أدناه. يعرض التقرير الكامل معرّفات المصادر ونطاقات الأسطر عند تقديمها، ويوضّح أسباب نقص الأدلة.</p>
+<div class="actions"><a class="primary" href="walkthrough.html">تصفّح الشرح التطبيقي <span>↗</span></a><a href="#install">شغّل الأداة محليًا</a></div>
+<p class="note">افتح بند الظهور المدفوع ثم بند صافي التدفق. أيّهما له سطر يمكنك الاستشهاد به؟</p></div>
+<article class="sheet" id="packet">
+<div class="bar"><strong>مكتب الأدلة</strong><span class="stamp">بيانات خيالية</span></div>
+<div class="tabs"><button data-row="0" aria-pressed="true">صلاحية إصدار الرموز</button><button data-row="5" aria-pressed="false">الظهور المدفوع</button><button data-row="6" aria-pressed="false">صافي التدفق خلال 24 ساعة</button></div>
+<div class="readout" aria-live="polite">
+<div class="between"><strong id="status" dir="ltr">SOURCED</strong><bdi id="pointer">SYNTHETIC-SOURCE · 1–1</bdi></div>
+<code id="excerpt" dir="ltr">SYNTHETIC-CHAIN SYNTHETIC-TOKEN mint_authority=true</code>
+<p id="meaning">يفيد الملف بوجود صلاحية لإصدار الرموز. يطابق السطر المشار إليه القيمة المقدّمة.</p></div>
+<button class="toggle" id="change">احذف ملاحظة الإصدار</button>
+<div class="totals" aria-live="polite"><div><b>6</b>موثّق بسطر</div><div><b>1</b>غير مُثبت</div><div><b>5</b>إشارات واردة</div></div>
+<noscript><a href="walkthrough.html">اقرأ المثال النصي</a></noscript></article></section>
+<div class="tint"><section class="wrap block" id="how"><span class="eyebrow">طريقة العمل</span><h2>من المقتطف إلى السجل</h2>
+<div class="grid">
+<div><h3>أعدّ ملف الأدلة</h3><p>اختر رمزًا واحدًا واربط كل ملاحظة بمعرّف المصدر ونطاق الأسطر، بما فيه سطرا البداية والنهاية. احتفظ بالأصول للمراجعة.</p></div>
+<div><h3>تحقّق من التطابق</h3><p>تقارن الأداة الشبكة والرمز والحقل والقيمة بالنص المشار إليه. يظل البند غير مُثبت إذا كان تاريخ المصدر لاحقًا للتقرير أو سبقه بأكثر من 30 يومًا.</p></div>
+<div><h3>راجِع الاستثناءات</h3><p>اقرأ البنود السبعة بصيغة Markdown أو JSON. يعرض سجل مستقل إشارات الخطر الواردة، ويبيّن التقرير مواضع النقص أو التعارض وأسبابها.</p></div>
+</div><a href="play/index.html">تدرّب على مطابقة الأسطر في اللعبة ↗</a></section></div>
+<section class="wrap block split" id="fit"><div><span class="eyebrow">لمن صُمّمت الأداة؟</span><h2>قراءة ثانية لملاحظاتك</h2></div>
+<div><h3>للباحثين المستقلين في الرموز الرقمية</h3><p>عندما تعود إلى التقرير، ستعرف أيّ مقتطف يدعم كل معلومة وأيّ سؤال ما زال يحتاج إلى بحث.</p>
+<h3>متى لا تناسبك؟</h3><p>لا توفّر الأداة مسحًا مباشرًا للشبكة أو لوحة لمتابعة المحافظ أو تقييمًا لمحفظتك الاستثمارية أو توصيات بالتداول.</p></div></section>
+<section class="wrap block" id="strategy"><span class="eyebrow">لوحة الاستراتيجية</span><h2>ما الذي نعطيه الأولوية؟</h2>
+<p>تقدير توضيحي من الفريق لأولويات أسلوبين في البحث. تعبّر المقارنة عن خيارات التصميم ولا تستند إلى قياسات لأداء المنافسين.</p>
+<table><thead><tr><th>الأولوية</th><th>ملاحظات متفرقة</th><th>AssayGate</th></tr></thead><tbody>
+<tr><th scope="row">السياق الحر</th><td>مرتفعة</td><td>منخفضة</td></tr><tr><th scope="row">إحالات دقيقة للأسطر</th><td>متفاوتة</td><td>مرتفعة</td></tr><tr><th scope="row">إظهار الثغرات</th><td>متفاوتة</td><td>مرتفعة</td></tr><tr><th scope="row">فصل الظهور المدفوع</th><td>متفاوتة</td><td>مرتفعة</td></tr>
+</tbody></table></section>
+<div class="dark"><section class="wrap block split" id="limits"><div><span class="eyebrow">حدود الاستخدام</span><h2>للمساعدة في البحث فقط. لا تُعدّ النتائج نصيحة مالية.</h2></div>
+<div><p>لا تنفّذ الأداة صفقات، ولا تحتفظ بمفاتيح أو عبارات استرداد، ولا تقدّم نصائح استثمارية أو توقعات للأسعار. لا تُدرج بيانات الدخول أو ملفات الحسابات المصدّرة.</p><p>تعني SOURCED أن النص المقدّم طابق شروط الفحص. تظل أصالة المصدر ودقته واكتماله غير مُثبتة. تعكس الإشارة قاعدة في التقرير ولا تحسم الحكم على الرمز.</p></div></section></div>
+<section class="wrap block" id="install"><span class="eyebrow">التثبيت والتشغيل المحلي</span><h2>ابدأ بالملف المرفق</h2>
+<p>افتح المجلد الرئيسي لنسخة المنتج المحلية. تحتاج إلى بايثون بإصدار 3.8 أو أحدث ومكتبته القياسية. على ويندوز استخدم <bdi>py -3 -I</bdi> بدلًا من <bdi>python3 -I</bdi>.</p>
+<pre dir="ltr"><code>python3 -I skills/assaygate/scripts/assaygate.py demo
+python3 -I skills/assaygate/scripts/assaygate.py demo --format json</code></pre>
+<p>لتجربة ملفك، استبدل مسار العيّنة بمسار نسبي لملف JSON داخل مجلد العمل. تظهر التقارير في المخرجات القياسية.</p>
+<pre dir="ltr"><code>python3 -I skills/assaygate/scripts/assaygate.py validate examples/sample-token.json --fail-on-unproven
+python3 -I skills/assaygate/scripts/assaygate.py render examples/sample-token.json --format markdown</code></pre>
+<small>لم يُتحقق بعد من الإتاحة العامة أو دعم بيئات الاستضافة.</small></section>
+<section class="wrap block split" id="faq"><h2>أسئلة شائعة</h2><div>
+<details><summary>هل تفتح الأداة روابط المصادر؟</summary><p>لا. تقرأ المقتطفات المحلية ولا تفتح الروابط أو تدرجها في التقرير.</p></details>
+<details><summary>هل غياب بيانات التدفق يعني أن قيمته صفر؟</summary><p>لا. الصفر قيمة تحتاج إلى دليل. لا يتضمّن الملف الخيالي ملاحظة عن التدفق، لذا تبقى النتيجة غير مُثبتة.</p></details>
+<details><summary>لماذا يُفصل الظهور المدفوع؟</summary><p>للظهور المدفوع بند مستقل، وقد يشترك مع ملاحظات أخرى في المصدر نفسه، ولا يثبت مدى تركّز الحيازات أو صافي التدفق.</p></details>
+<details><summary>ما رموز الخروج عند التحقق؟</summary><p>رمز الإتمام هو 0. عند استخدام <bdi>--fail-on-unproven</bdi> يعيد البرنامج 1 لوجود نقص في الأدلة، و2 عند حدوث خطأ.</p></details>
+</div></section></main>
+<footer><div class="wrap foot">
+<div><a class="brand" href="#top"><img src="../assets/mark.svg" width="36" height="36" alt="">AssayGate</a>
+<p>OmniMesh · <bdi>v0.1.0</bdi> · <bdi>Apache-2.0</bdi></p>
+<small>مسودة داخلية. الاسم مؤقت ريثما تكتمل مراجعة العلامة التجارية والنطاق.</small></div>
+<div><strong>مكتب البحث</strong><a href="walkthrough.html">نموذج التقرير</a><a href="index.html#limits">النطاق والحدود</a><a href="index.html#faq">أسئلة شائعة</a><a href="https://github.com/QidarSarhan/assaygate">الشيفرة المصدرية</a><a href="https://github.com/QidarSarhan/assaygate/issues">أبلغ عن مشكلة</a></div>
+<div><strong>عائلة المنتجات</strong>
+<a href="family.html#attestwright">AttestWright</a><a href="family.html#archiveproof">ArchiveProof</a><a href="family.html#amendcash">AmendCash</a></div>
+</div></footer>
+</body></html>

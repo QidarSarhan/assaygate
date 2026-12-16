@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Trace token claims to source lines · AssayGate</title>
+<meta name="description" content="Explore a fictional token packet and see how AssayGate records cited lines, reported signals and gaps in local evidence.">
+<meta property="og:title" content="Trace token claims to source lines · AssayGate">
+<meta property="og:description" content="Explore a fictional token packet and see how AssayGate records cited lines, reported signals and gaps in local evidence.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="assets/site.css">
+<script defer src="assets/site.js"></script>
+<link rel="canonical" href="https://qidarsarhan.github.io/assaygate/">
+<meta property="og:url" content="https://qidarsarhan.github.io/assaygate/">
+<link rel="alternate" hreflang="en" href="https://qidarsarhan.github.io/assaygate/">
+<link rel="alternate" hreflang="ar" href="https://qidarsarhan.github.io/assaygate/ar/">
+<link rel="alternate" hreflang="x-default" href="https://qidarsarhan.github.io/assaygate/">
+<meta property="og:image" content="https://qidarsarhan.github.io/assaygate/social-card.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://qidarsarhan.github.io/assaygate/social-card.svg">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap mast">
+<a class="brand" href="index.html"><img src="assets/mark.svg" width="39" height="39" alt="">AssayGate</a>
+<nav aria-label="Main">
+<a href="index.html#demo">Demo</a>
+<a href="walkthrough.html">Walkthrough</a>
+<a href="play/index.html">Arcade</a>
+<a href="index.html#install">Install</a>
+</nav>
+<a class="locale" href="ar/index.html" lang="ar" hreflang="ar">العربية</a>
+</div></header>
+<main id="main"><section class="hero wrap" id="demo">
+<div><span class="eyebrow">Single-token research</span>
+<h1>Trace a claim<br>to its <em>source.</em></h1>
+<p class="lead">AssayGate turns a local JSON file into a research report. Explore three example rows below. The full report lists source IDs and line ranges where supplied, and gives reasons for gaps.</p>
+<div class="actions"><a class="primary" href="walkthrough.html">Read the walkthrough <span>↗</span></a><a href="#install">Run locally</a></div>
+<p class="note">Try paid visibility, then net flow. Which one has a line you can cite?</p></div>
+<article class="sheet" id="packet">
+<div class="bar"><strong>Evidence desk</strong><span class="stamp">Fictional packet</span></div>
+<div class="tabs"><button data-row="0" aria-pressed="true">Mint authority</button><button data-row="5" aria-pressed="false">Paid visibility</button><button data-row="6" aria-pressed="false">24h net flow</button></div>
+<div class="readout" aria-live="polite">
+<div class="between"><strong id="status" dir="ltr">SOURCED</strong><bdi id="pointer">SYNTHETIC-SOURCE · 1–1</bdi></div>
+<code id="excerpt" dir="ltr">SYNTHETIC-CHAIN SYNTHETIC-TOKEN mint_authority=true</code>
+<p id="meaning">The packet reports mint authority. The cited line matches the supplied value.</p></div>
+<button class="toggle" id="change">Remove mint observation</button>
+<div class="totals" aria-live="polite"><div><b>6</b>Sourced</div><div><b>1</b>Unproven</div><div><b>5</b>Reported signals</div></div>
+<noscript><a href="walkthrough.html">Read the static demo</a></noscript></article></section>
+<div class="tint"><section class="wrap block" id="how"><span class="eyebrow">How it works</span><h2>From excerpt to ledger</h2>
+<div class="grid">
+<div><h3>Prepare the packet</h3><p>For one token, pair each observation with a source ID and an inclusive range of line numbers. Keep the originals for review.</p></div>
+<div><h3>Check the match</h3><p>The CLI checks the chain, token, field and value against the cited text. A source dated after the report or more than 30 days before it leaves a gap.</p></div>
+<div><h3>Review the exceptions</h3><p>Read all seven rows in Markdown or JSON. A separate ledger lists reported risk signals. Missing or conflicting evidence stays visible with a reason.</p></div>
+</div><a href="play/index.html">Practice matching lines in the arcade ↗</a></section></div>
+<section class="wrap block split" id="fit"><div><span class="eyebrow">Who it’s for</span><h2>A second look at your notes</h2></div>
+<div><h3>For independent token researchers</h3><p>When you revisit a report, you can tell which excerpt supported a claim and which question still needs work.</p>
+<h3>When it won’t fit</h3><p>If you need a live scanner, a wallet dashboard, a portfolio assessment or a trading recommendation, this tool cannot provide it.</p></div></section>
+<section class="wrap block" id="strategy"><span class="eyebrow">Strategy canvas</span><h2>Where we put the emphasis</h2>
+<p>Illustrative team judgment about two ways of working. These are design priorities, with no measured competitor results.</p>
+<table><thead><tr><th>Priority</th><th>Loose notes</th><th>AssayGate</th></tr></thead><tbody>
+<tr><th scope="row">Free-form context</th><td>High</td><td>Low</td></tr><tr><th scope="row">Exact line references</th><td>Variable</td><td>High</td></tr><tr><th scope="row">Explicit gaps</th><td>Variable</td><td>High</td></tr><tr><th scope="row">Separate paid visibility</th><td>Variable</td><td>High</td></tr>
+</tbody></table></section>
+<div class="dark"><section class="wrap block split" id="limits"><div><span class="eyebrow">Limits and boundaries</span><h2>A research aid. Not financial advice.</h2></div>
+<div><p>AssayGate never executes trades, holds keys or seed phrases, or gives investment advice. It makes no price forecasts. Never include credentials or account exports.</p><p>SOURCED means the submitted text matched under the rubric. Authenticity, accuracy and completeness remain unproven. A flag reflects a rule in the report and says nothing conclusive about the token.</p></div></section></div>
+<section class="wrap block" id="install"><span class="eyebrow">Install · local CLI</span><h2>Start with the bundled packet</h2>
+<p>With a local copy of the product, open its root directory. Use Python 3.8+ with the standard library. On Windows replace <bdi>python3 -I</bdi> with <bdi>py -3 -I</bdi>.</p>
+<pre dir="ltr"><code>python3 -I skills/assaygate/scripts/assaygate.py demo
+python3 -I skills/assaygate/scripts/assaygate.py demo --format json</code></pre>
+<p>For your own packet, replace the sample path with a relative JSON path under the working directory. Reports print to standard output.</p>
+<pre dir="ltr"><code>python3 -I skills/assaygate/scripts/assaygate.py validate examples/sample-token.json --fail-on-unproven
+python3 -I skills/assaygate/scripts/assaygate.py render examples/sample-token.json --format markdown</code></pre>
+<small>Public distribution and host support remain unverified.</small></section>
+<section class="wrap block split" id="faq"><h2>Frequently asked questions</h2><div>
+<details><summary>Does the CLI follow citations?</summary><p>No. It reads local excerpts. A citation URL is inert and omitted from the report.</p></details>
+<details><summary>Is a missing flow the same as zero?</summary><p>No. Zero is a value that needs evidence. The fictional packet supplies no flow observation, so the result is UNPROVEN.</p></details>
+<details><summary>Why separate paid visibility?</summary><p>Paid visibility has its own row. It can share a source with other observations. It cannot establish holder concentration or net flow.</p></details>
+<details><summary>What does validation return?</summary><p>Completion returns 0. With <bdi>--fail-on-unproven</bdi>, a gap returns 1. Errors return 2.</p></details>
+</div></section></main>
+<footer><div class="wrap foot">
+<div><a class="brand" href="#top"><img src="assets/mark.svg" width="36" height="36" alt="">AssayGate</a>
+<p>OmniMesh · <bdi>v0.1.0</bdi> · <bdi>Apache-2.0</bdi></p>
+<small>Internal draft. Working name pending trademark and domain review.</small></div>
+<div><strong>Research desk</strong><a href="walkthrough.html">Sample report</a><a href="index.html#limits">Scope and limits</a><a href="index.html#faq">FAQ</a><a href="https://github.com/QidarSarhan/assaygate">Source code</a><a href="https://github.com/QidarSarhan/assaygate/issues">Report an issue</a></div>
+<div><strong>Product family</strong>
+<a href="family.html#attestwright">AttestWright</a><a href="family.html#archiveproof">ArchiveProof</a><a href="family.html#amendcash">AmendCash</a></div>
+</div></footer>
+</body></html>

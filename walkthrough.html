@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Synthetic walkthrough · AssayGate</title>
+<meta name="description" content="Read the fictional source lines and expected Markdown report for the AssayGate demo.">
+<meta property="og:title" content="Synthetic walkthrough · AssayGate">
+<meta property="og:description" content="Read the fictional source lines and expected Markdown report for the AssayGate demo.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="assets/site.css">
+
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap mast">
+<a class="brand" href="index.html"><img src="assets/mark.svg" width="39" height="39" alt="">AssayGate</a>
+<nav aria-label="Main">
+<a href="index.html#demo">Demo</a>
+<a href="walkthrough.html">Walkthrough</a>
+<a href="play/index.html">Arcade</a>
+<a href="index.html#install">Install</a>
+</nav>
+<a class="locale" href="ar/walkthrough.html" lang="ar" hreflang="ar">العربية</a>
+</div></header>
+<main id="main"><section class="wrap narrow block"><span class="eyebrow">Synthetic walkthrough · fictional data</span>
+<p><a download href="offline-en.html">Download the offline walkthrough</a></p>
+<h1>Read the evidence trail</h1>
+<p class="lead">This is the bundled fictional example. The expected Markdown below comes from the repository. No command runs on this page.</p>
+<pre dir="ltr"><code>python3 -I skills/assaygate/scripts/assaygate.py demo</code></pre>
+<h2>Open the source</h2><p>In <bdi>docs/demo/evidence.json</bdi>, count the entries in the source’s <bdi>lines</bdi> array starting at 1. These numbers refer to entries, not file lines.</p>
+<ol class="source" dir="ltr"><li><code>SYNTHETIC-CHAIN SYNTHETIC-TOKEN mint_authority=true</code></li><li><code>SYNTHETIC-CHAIN SYNTHETIC-TOKEN freeze_authority=false</code></li><li><code>SYNTHETIC-CHAIN SYNTHETIC-TOKEN holder_concentration=4720</code></li><li><code>SYNTHETIC-CHAIN SYNTHETIC-TOKEN liquidity_restrictions=restricted</code></li><li><code>SYNTHETIC-CHAIN SYNTHETIC-TOKEN deployer_history=2</code></li><li><code>SYNTHETIC-CHAIN SYNTHETIC-TOKEN paid_visibility=true</code></li></ol>
+<h2>Read across the report</h2>
+<p>Line 1 reports mint authority and line 6 reports paid visibility. Both appear in the Red-Flag Ledger. Line 2 reports a false value for freeze authority. It is sourced but does not trigger that rule.</p>
+<p>Look for <bdi>MISSING_OBSERVATION</bdi>. No observation covers net flow over 24 hours. The missing row stays in the rubric and contributes to the UNPROVEN count.</p>
+<h3>Expected Markdown · original CLI text</h3>
+<pre dir="ltr" lang="en"><code># Assay Report
+
+**SYNTHETIC**
+
+Asset: SYNTHETIC-CHAIN / SYNTHETIC-TOKEN
+As of: 2026-12-12T12:00:00Z
+
+## Rubric
+
+- Mint authority: SOURCED (true)
+  - SYNTHETIC-SOURCE lines 1-1, observed 2026-12-12T10:00:00Z, supplied value true
+- Freeze authority: SOURCED (false)
+  - SYNTHETIC-SOURCE lines 2-2, observed 2026-12-12T10:00:00Z, supplied value false
+- Top 10 holder concentration (bps): SOURCED (4720)
+  - SYNTHETIC-SOURCE lines 3-3, observed 2026-12-12T10:00:00Z, supplied value 4720
+- Liquidity restrictions: SOURCED (restricted)
+  - SYNTHETIC-SOURCE lines 4-4, observed 2026-12-12T10:00:00Z, supplied value restricted
+- Reported prior failed launches: SOURCED (2)
+  - SYNTHETIC-SOURCE lines 5-5, observed 2026-12-12T10:00:00Z, supplied value 2
+- Reported 24h net flow (token base units): UNPROVEN [MISSING_OBSERVATION]
+- Paid visibility: SOURCED (true)
+  - SYNTHETIC-SOURCE lines 6-6, observed 2026-12-12T10:00:00Z, supplied value true
+
+## Red-Flag Ledger
+
+- Mint authority: Reported risk signal (true)
+  - SYNTHETIC-SOURCE lines 1-1, observed 2026-12-12T10:00:00Z, supplied value true
+- Top 10 holder concentration (bps): Reported risk signal (4720)
+  - SYNTHETIC-SOURCE lines 3-3, observed 2026-12-12T10:00:00Z, supplied value 4720
+- Liquidity restrictions: Reported risk signal (restricted)
+  - SYNTHETIC-SOURCE lines 4-4, observed 2026-12-12T10:00:00Z, supplied value restricted
+- Reported prior failed launches: Reported risk signal (2)
+  - SYNTHETIC-SOURCE lines 5-5, observed 2026-12-12T10:00:00Z, supplied value 2
+- Paid visibility: Reported risk signal (true)
+  - SYNTHETIC-SOURCE lines 6-6, observed 2026-12-12T10:00:00Z, supplied value true
+
+## Honesty Ledger
+
+6 SOURCED / 1 UNPROVEN / 5 reported risk signals
+
+Research record limited to supplied excerpts. Source authenticity, accuracy and completeness are unproven. This is not investment advice.</code></pre>
+<h2>Cross-check the counts</h2>
+<pre dir="ltr"><code>python3 -I skills/assaygate/scripts/assaygate.py demo --format json</code></pre>
+<p>In the JSON report, compare <bdi>honesty_ledger</bdi> with the last count line above. The excerpt below matches the bundled demo’s JSON output.</p>
+<pre dir="ltr"><code>  "honesty_ledger": {
+    "sourced": 6,
+    "unproven": 1,
+    "reported_risk_signals": 5
+  },</code></pre>
+<a href="play/index.html">Practice finding a source line ↗</a></section></main>
+<footer><div class="wrap foot">
+<div><a class="brand" href="#top"><img src="assets/mark.svg" width="36" height="36" alt="">AssayGate</a>
+<p>OmniMesh · <bdi>v0.1.0</bdi> · <bdi>Apache-2.0</bdi></p>
+<small>Internal draft. Working name pending trademark and domain review.</small></div>
+<div><strong>Research desk</strong><a href="walkthrough.html">Sample report</a><a href="index.html#limits">Scope and limits</a><a href="index.html#faq">FAQ</a></div>
+<div><strong>Product family</strong>
+<a href="family.html#attestwright">AttestWright</a><a href="family.html#archiveproof">ArchiveProof</a><a href="family.html#amendcash">AmendCash</a></div>
+</div></footer>
+</body></html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>شرح بمثال اصطناعي · AssayGate</title>
+<meta name="description" content="اقرأ أسطر المصدر الخيالي وتقرير Markdown المتوقع للمثال المرفق.">
+<meta property="og:title" content="شرح بمثال اصطناعي · AssayGate">
+<meta property="og:description" content="اقرأ أسطر المصدر الخيالي وتقرير Markdown المتوقع للمثال المرفق.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/mark.svg">
+<link rel="stylesheet" href="../assets/site.css">
+
+</head>
+<body id="top">
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<header><div class="wrap mast">
+<a class="brand" href="index.html"><img src="../assets/mark.svg" width="39" height="39" alt="">AssayGate</a>
+<nav aria-label="التنقل الرئيسي">
+<a href="index.html#demo">التجربة</a>
+<a href="walkthrough.html">الشرح التطبيقي</a>
+<a href="play/index.html">اللعبة</a>
+<a href="index.html#install">التثبيت</a>
+</nav>
+<a class="locale" href="../walkthrough.html" lang="en" hreflang="en">English</a>
+</div></header>
+<main id="main"><section class="wrap narrow block"><span class="eyebrow">شرح تطبيقي · بيانات خيالية</span>
+<p><a download href="../offline-ar.html">نزّل الشرح للاطّلاع عليه دون اتصال</a></p>
+<h1>تتبّع مسار الأدلة</h1>
+<p class="lead">هذا هو المثال الخيالي المرفق. نُقل تقرير Markdown المتوقع أدناه من المستودع، ولا تُنفّذ الصفحة أي أوامر.</p>
+<pre dir="ltr"><code>python3 -I skills/assaygate/scripts/assaygate.py demo</code></pre>
+<h2>افتح المصدر</h2><p>في ملف <bdi>docs/demo/evidence.json</bdi>، ابدأ عدّ عناصر المصفوفة <bdi>lines</bdi> من 1. تشير الأرقام إلى ترتيب العناصر داخل المصدر، لا إلى أسطر الملف نفسه.</p>
+<ol class="source" dir="ltr"><li><code>SYNTHETIC-CHAIN SYNTHETIC-TOKEN mint_authority=true</code></li><li><code>SYNTHETIC-CHAIN SYNTHETIC-TOKEN freeze_authority=false</code></li><li><code>SYNTHETIC-CHAIN SYNTHETIC-TOKEN holder_concentration=4720</code></li><li><code>SYNTHETIC-CHAIN SYNTHETIC-TOKEN liquidity_restrictions=restricted</code></li><li><code>SYNTHETIC-CHAIN SYNTHETIC-TOKEN deployer_history=2</code></li><li><code>SYNTHETIC-CHAIN SYNTHETIC-TOKEN paid_visibility=true</code></li></ol>
+<h2>قارن بنود التقرير</h2>
+<p>يفيد السطر 1 بوجود صلاحية إصدار الرموز، ويشير السطر 6 إلى ظهور مدفوع. يظهر البندان في سجل إشارات الخطر. أما السطر 2 فينفي وجود صلاحية التجميد، لذا يوثّق التقرير القيمة من دون إدراجها ضمن الإشارات.</p>
+<p>ابحث عن <bdi>MISSING_OBSERVATION</bdi>. لا توجد ملاحظة لصافي التدفق خلال 24 ساعة. يظلّ البند في جدول الفحص ويُحتسب ضمن البنود غير المُثبتة.</p>
+<h3>تقرير Markdown المتوقع · النص الأصلي للأداة</h3>
+<pre dir="ltr" lang="en"><code># Assay Report
+
+**SYNTHETIC**
+
+Asset: SYNTHETIC-CHAIN / SYNTHETIC-TOKEN
+As of: 2026-12-12T12:00:00Z
+
+## Rubric
+
+- Mint authority: SOURCED (true)
+  - SYNTHETIC-SOURCE lines 1-1, observed 2026-12-12T10:00:00Z, supplied value true
+- Freeze authority: SOURCED (false)
+  - SYNTHETIC-SOURCE lines 2-2, observed 2026-12-12T10:00:00Z, supplied value false
+- Top 10 holder concentration (bps): SOURCED (4720)
+  - SYNTHETIC-SOURCE lines 3-3, observed 2026-12-12T10:00:00Z, supplied value 4720
+- Liquidity restrictions: SOURCED (restricted)
+  - SYNTHETIC-SOURCE lines 4-4, observed 2026-12-12T10:00:00Z, supplied value restricted
+- Reported prior failed launches: SOURCED (2)
+  - SYNTHETIC-SOURCE lines 5-5, observed 2026-12-12T10:00:00Z, supplied value 2
+- Reported 24h net flow (token base units): UNPROVEN [MISSING_OBSERVATION]
+- Paid visibility: SOURCED (true)
+  - SYNTHETIC-SOURCE lines 6-6, observed 2026-12-12T10:00:00Z, supplied value true
+
+## Red-Flag Ledger
+
+- Mint authority: Reported risk signal (true)
+  - SYNTHETIC-SOURCE lines 1-1, observed 2026-12-12T10:00:00Z, supplied value true
+- Top 10 holder concentration (bps): Reported risk signal (4720)
+  - SYNTHETIC-SOURCE lines 3-3, observed 2026-12-12T10:00:00Z, supplied value 4720
+- Liquidity restrictions: Reported risk signal (restricted)
+  - SYNTHETIC-SOURCE lines 4-4, observed 2026-12-12T10:00:00Z, supplied value restricted
+- Reported prior failed launches: Reported risk signal (2)
+  - SYNTHETIC-SOURCE lines 5-5, observed 2026-12-12T10:00:00Z, supplied value 2
+- Paid visibility: Reported risk signal (true)
+  - SYNTHETIC-SOURCE lines 6-6, observed 2026-12-12T10:00:00Z, supplied value true
+
+## Honesty Ledger
+
+6 SOURCED / 1 UNPROVEN / 5 reported risk signals
+
+Research record limited to supplied excerpts. Source authenticity, accuracy and completeness are unproven. This is not investment advice.</code></pre>
+<h2>طابق الأعداد</h2>
+<pre dir="ltr"><code>python3 -I skills/assaygate/scripts/assaygate.py demo --format json</code></pre>
+<p>قارن <bdi>honesty_ledger</bdi> في تقرير JSON بسطر الأعداد في نهاية التقرير أعلاه. يطابق المقتطف التالي مخرجات JSON للمثال المرفق.</p>
+<pre dir="ltr"><code>  "honesty_ledger": {
+    "sourced": 6,
+    "unproven": 1,
+    "reported_risk_signals": 5
+  },</code></pre>
+<a href="play/index.html">تدرّب على إيجاد سطر المصدر ↗</a></section></main>
+<footer><div class="wrap foot">
+<div><a class="brand" href="#top"><img src="../assets/mark.svg" width="36" height="36" alt="">AssayGate</a>
+<p>OmniMesh · <bdi>v0.1.0</bdi> · <bdi>Apache-2.0</bdi></p>
+<small>مسودة داخلية. الاسم مؤقت ريثما تكتمل مراجعة العلامة التجارية والنطاق.</small></div>
+<div><strong>مكتب البحث</strong><a href="walkthrough.html">نموذج التقرير</a><a href="index.html#limits">النطاق والحدود</a><a href="index.html#faq">أسئلة شائعة</a></div>
+<div><strong>عائلة المنتجات</strong>
+<a href="family.html#attestwright">AttestWright</a><a href="family.html#archiveproof">ArchiveProof</a><a href="family.html#amendcash">AmendCash</a></div>
+</div></footer>
+</body></html>
