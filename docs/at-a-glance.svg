@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 815" width="1280" height="815" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title id="t">AssayGate at a glance</title>
+<desc id="d">Trace token observations to supplied evidence. Numbers: 7 rubric rows; 128 KiB input limit; 0 third-party packages.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<rect width="1280" height="815" fill="#102232"/>
+<text x="60" y="84" font-size="52" font-weight="800" fill="#f4f9fc" text-anchor="start">AssayGate</text>
+<text x="60" y="126" font-size="24" font-weight="400" fill="#bfdae5" text-anchor="start">Trace token observations to supplied evidence</text>
+<rect x="60" y="160" width="373" height="136" rx="12" fill="#193449" stroke="#193449" stroke-width="1.5"/>
+<text x="84" y="232" font-size="60" font-weight="800" fill="#59dfbf" text-anchor="start">7</text>
+<text x="84" y="262" font-size="16.5" font-weight="500" fill="#bfdae5" text-anchor="start">rubric rows</text>
+<rect x="453" y="160" width="373" height="136" rx="12" fill="#193449" stroke="#193449" stroke-width="1.5"/>
+<text x="477" y="232" font-size="60" font-weight="800" fill="#59dfbf" text-anchor="start">128</text>
+<text x="477" y="262" font-size="16.5" font-weight="500" fill="#bfdae5" text-anchor="start">KiB input limit</text>
+<rect x="847" y="160" width="373" height="136" rx="12" fill="#193449" stroke="#193449" stroke-width="1.5"/>
+<text x="871" y="232" font-size="60" font-weight="800" fill="#59dfbf" text-anchor="start">0</text>
+<text x="871" y="262" font-size="16.5" font-weight="500" fill="#bfdae5" text-anchor="start">third-party packages</text>
+<text x="60" y="348" font-size="24" font-weight="700" fill="#f4f9fc" text-anchor="start">How it works</text>
+<rect x="60" y="370" width="375" height="168" rx="12" fill="#193449" stroke="#193449" stroke-width="1.5"/>
+<circle cx="88" cy="402" r="15" fill="#59dfbf"/>
+<text x="88" y="408" font-size="16" font-weight="700" fill="#102232" text-anchor="middle">1</text>
+<text x="112" y="408" font-size="18.5" font-weight="700" fill="#f4f9fc" text-anchor="start">Select a file</text>
+<text x="80" y="454" font-size="15" font-weight="400" fill="#bfdae5" text-anchor="start">Read one local JSON file.</text>
+<rect x="453" y="370" width="375" height="168" rx="12" fill="#193449" stroke="#193449" stroke-width="1.5"/>
+<circle cx="481" cy="402" r="15" fill="#59dfbf"/>
+<text x="481" y="408" font-size="16" font-weight="700" fill="#102232" text-anchor="middle">2</text>
+<text x="505" y="408" font-size="18.5" font-weight="700" fill="#f4f9fc" text-anchor="start">Match excerpts</text>
+<text x="473" y="454" font-size="15" font-weight="400" fill="#bfdae5" text-anchor="start">Check values, line ranges and dates.</text>
+<rect x="845" y="370" width="375" height="168" rx="12" fill="#193449" stroke="#193449" stroke-width="1.5"/>
+<circle cx="873" cy="402" r="15" fill="#59dfbf"/>
+<text x="873" y="408" font-size="16" font-weight="700" fill="#102232" text-anchor="middle">3</text>
+<text x="897" y="408" font-size="18.5" font-weight="700" fill="#f4f9fc" text-anchor="start">Review gaps</text>
+<text x="865" y="454" font-size="15" font-weight="400" fill="#bfdae5" text-anchor="start">Show pointers and reasons for</text>
+<text x="865" y="474" font-size="15" font-weight="400" fill="#bfdae5" text-anchor="start">unresolved rows.</text>
+<text x="60" y="588" font-size="22" font-weight="700" fill="#f4f9fc" text-anchor="start">What it does not do</text>
+<text x="84" y="620" font-size="16" font-weight="400" fill="#bfdae5" text-anchor="start">SOURCED means the submitted value matches a cited excerpt under the date rules. The CLI cannot authenticate</text>
+<text x="84" y="642" font-size="16" font-weight="400" fill="#bfdae5" text-anchor="start">sources.</text>
+<circle cx="68" cy="615" r="4" fill="#59dfbf"/>
+<text x="84" y="669" font-size="16" font-weight="400" fill="#bfdae5" text-anchor="start">UNPROVEN marks a gap such as a missing observation, conflicting values or an outdated source. Signals describe</text>
+<text x="84" y="691" font-size="16" font-weight="400" fill="#bfdae5" text-anchor="start">supplied data and do not predict returns.</text>
+<circle cx="68" cy="664" r="4" fill="#59dfbf"/>
+<text x="60" y="750" font-size="13" font-weight="400" fill="#bfdae5" text-anchor="start">Installation guides: ChatGPT · Codex · Gemini · Gemini CLI · OpenCode · GitHub Copilot ·</text>
+<text x="60" y="768" font-size="13" font-weight="400" fill="#bfdae5" text-anchor="start">skills CLI · Google Antigravity</text>
+<text x="60" y="791" font-size="13" font-weight="600" fill="#f4f9fc" text-anchor="start">Apache-2.0 · Python 3.8+ · standard library</text>
+</svg>

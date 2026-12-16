@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="t d" font-family="Arial,sans-serif" fill="#182e30">
+<title id="t">AssayGate — Trace a claim to its source.</title>
+<desc id="d">Synthetic research packet with line references for mint authority and paid visibility. Net flow remains unproven.</desc>
+<defs>
+<linearGradient id="page" x2=".9" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#faf7eb"/></linearGradient>
+<linearGradient id="shade" x2=".25" y2="1"><stop stop-color="#182e30" stop-opacity=".24"/><stop offset="1" stop-color="#182e30" stop-opacity=".03"/></linearGradient>
+<style>.tab{animation:trace 7s ease-in-out infinite}@keyframes trace{50%{transform:translateX(12px)}}@media (prefers-reduced-motion: reduce){.tab{animation:none}}</style>
+</defs>
+<path fill="#f8f6ee" d="M0 0H1280V640H0z"/><path fill="#08695f" d="M0 0h1280v14H0z"/>
+<g transform="translate(90 130) scale(1.8)"><rect width="48" height="48" rx="9" fill="#08695f"/><path d="M13 8h17l6 6v26H13z" fill="#fffef9"/><path d="M18 16h10m-10 5h13m-13 11h10" stroke="#182e30" stroke-width="2"/><path d="M8 24h24v5H8z" fill="#e9804c"/></g>
+<text x="202" y="182" font-family="Consolas,monospace" letter-spacing="3" font-size="18" fill="#08695f">TOKEN RESEARCH</text>
+<g font-family="Georgia,serif"><text x="84" y="342" font-size="99" font-weight="bold" letter-spacing="-4">AssayGate</text>
+<text x="90" y="414" font-size="38">Trace a claim to its <tspan font-style="italic" fill="#08695f">source.</tspan></text></g>
+<path stroke="#a6b5ab" d="M90 490H573"/><path stroke="#e9804c" stroke-width="6" d="M90 490h74"/>
+<path fill="url(#shade)" d="M752 115l440 27 36 436-487 19z"/>
+<g stroke="#a6b5ab"><path fill="#d5e4d9" d="M789 71l410 51-52 446-412-49z"/><path fill="#e8e7d9" d="M716 128l425-51 47 439-426 53z"/><path fill="url(#page)" d="M739 101h430v429H739z"/></g>
+<path stroke="#08695f" stroke-width="10" d="M739 101h430"/>
+<text x="773" y="162" font-family="Consolas,monospace" font-size="19" letter-spacing="2">SYNTHETIC PACKET</text>
+<path d="M773 190h362m-362 94h362m-362 94h362m-362 94h362" stroke="#a6b5ab"/>
+<path class="tab" fill="#ffdfbd" d="M707 216h407l15 21-15 21H707z"/><path fill="#e9804c" d="M707 216h32v42h-32l10-21z"/>
+<g font-size="24"><text x="773" y="245">Mint authority</text><text x="773" y="339">Paid visibility</text><text x="773" y="433">Net flow</text></g>
+<g text-anchor="end" font-size="21" font-weight="bold" fill="#08695f"><text x="1120" y="245">Line 1</text><text x="1120" y="339">Line 6</text><text x="1120" y="433" fill="#a03f20">UNPROVEN</text></g>
+</svg>

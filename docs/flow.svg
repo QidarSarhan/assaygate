@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="t" font-family="Arial,sans-serif" fill="#182e30">
+<title id="t">AssayGate traces supplied evidence through rubric rows to line references and unproven gaps.</title>
+<style>.pointer{animation:read 7s ease-in-out infinite}@keyframes read{50%{transform:translateX(15px)}}@media (prefers-reduced-motion: reduce){.pointer{animation:none}}</style>
+<rect width="1200" height="420" fill="#f8f6ee"/>
+<text x="58" y="75" font-family="Georgia,serif" font-size="40" font-weight="bold">AssayGate</text>
+<path stroke="#08695f" stroke-width="3" d="M58 101H1142"/>
+<g fill="none" stroke="#08695f" stroke-width="4"><path d="M66 147h79l22 22v69H66zM145 147v22h22M84 181h49m-49 17h65m-65 17h38M462 151h130v84H462zM462 179h130m-130 28h130m-98-56v84M856 152h113m-113 39h92m-92 39h58"/>
+<path d="M289 193h105l-13-13m13 13-13 13M683 193h105l-13-13m13 13-13 13"/></g>
+<path class="pointer" fill="#e9804c" d="M444 183h123v20H444zM837 181h84v20h-84z"/>
+<g font-size="30" font-weight="bold"><text x="58" y="300">Supply evidence</text><text x="452" y="300">Check rubric rows</text><text x="846" y="300">Review the record</text></g>
+<g font-size="22" fill="#08695f"><text x="58" y="347">Source text</text><text x="452" y="347">Match claims to lines</text><text x="846" y="347">Line refs and gaps</text></g>
+</svg>

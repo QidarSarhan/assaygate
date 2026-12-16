@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<title id="t">AssayGate social preview</title>
+<desc id="d">Trace token observations to supplied evidence</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<rect width="1280" height="640" fill="#0f172a"/>
+<rect x="64" y="96" width="96" height="8" rx="4" fill="#59dfbf"/>
+<text x="64" y="210" font-size="92" font-weight="800" fill="#ffffff" text-anchor="start">AssayGate</text>
+<text x="64" y="286" font-size="34" font-weight="400" fill="#cbd5e1" text-anchor="start">Trace token observations to supplied evidence</text>
+<text x="64" y="470" font-size="64" font-weight="800" fill="#59dfbf" text-anchor="start">7</text>
+<text x="64" y="506" font-size="20" font-weight="500" fill="#cbd5e1" text-anchor="start">rubric rows</text>
+<text x="444" y="470" font-size="64" font-weight="800" fill="#59dfbf" text-anchor="start">128</text>
+<text x="444" y="506" font-size="20" font-weight="500" fill="#cbd5e1" text-anchor="start">KiB input limit</text>
+<text x="824" y="470" font-size="64" font-weight="800" fill="#59dfbf" text-anchor="start">0</text>
+<text x="824" y="506" font-size="20" font-weight="500" fill="#cbd5e1" text-anchor="start">third-party packages</text>
+<text x="64" y="596" font-size="20" font-weight="400" fill="#94a3b8" text-anchor="start">Setup guides for Codex · Gemini CLI · OpenCode · GitHub Copilot · Antigravity</text>
+</svg>

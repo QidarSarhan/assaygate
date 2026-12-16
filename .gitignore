@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+/dist/
+RENAME-NOTES.md
+BUILD_LOG*.md
+READY-LEDGER.md
+AUDITFIX-NOTES.md
+TESTFAIL.txt
+/parity-staging/

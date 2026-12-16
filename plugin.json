@@ -1,0 +1,15 @@
+{
+  "name": "assaygate",
+  "version": "0.1.0",
+  "description": "Render a single-token assay report from a selected local JSON file with source pointers and visible gaps.",
+  "license": "Apache-2.0",
+  "keywords": [
+    "evidence",
+    "provenance",
+    "research",
+    "agent-skills",
+    "offline"
+  ],
+  "repository": "https://github.com/QidarSarhan/assaygate",
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
+}

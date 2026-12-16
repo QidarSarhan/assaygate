@@ -1,0 +1,47 @@
+<p align="center"><img src="docs/banner.svg" alt="AssayGate traces claims to source lines. In this synthetic packet, net flow is unproven."></p>
+
+# AssayGate
+
+[العربية](README.ar.md) · v@@VERSION@@ · [Apache-2.0](LICENSE)
+
+@@SCOPE@@
+
+## Try the synthetic demo
+
+From the repository root, use Python 3.8+ with its standard library. On Windows substitute `py -3 -I` for `python3 -I`.
+
+```sh
+python3 -I skills/assaygate/scripts/assaygate.py demo
+python3 -I skills/assaygate/scripts/assaygate.py demo --format json
+```
+
+Compare the [report](docs/demo/assaygate.md) with the [evidence](docs/demo/evidence.json). The mint authority row points to line 1 of the source excerpt. Six rows have matching evidence. The missing 24-hour flow stays **UNPROVEN**. A missing value is different from a measured zero.
+
+![From local JSON to seven evidence checks](docs/hero-animated.svg)
+
+## Check a file
+
+```sh
+python3 -I skills/assaygate/scripts/assaygate.py render --format json -- examples/sample-token.json
+python3 -I skills/assaygate/scripts/assaygate.py validate --fail-on-unproven -- examples/sample-token.json
+```
+
+Replace the sample path with a relative path beneath the current directory. Use a regular UTF-8 JSON file up to 128 KiB. Links are rejected. Never include credentials. The CLI writes to stdout and makes no network requests.
+
+Exit 0 means the command completed. With `--fail-on-unproven`, validation exits 1 if any row lacks support, as in the demo. Exit 2 indicates a usage, input or output error.
+
+## Reading the report
+
+{{limits}}
+
+See the [evidence format](skills/assaygate/references/evidence-format.md), [limits](skills/assaygate/references/limits.md) and [illustrated example](docs/story.svg).
+
+## Install
+
+@@INSTALL@@
+
+## Verification
+
+Tested locally on Python 3.14 (earlier baseline); CI results for this revision are unverified. [CI](https://github.com/@@REPO@@/actions/workflows/ci.yml) targets Ubuntu 22.04 with Python 3.8, Ubuntu and Windows with 3.11–3.14, and macOS with 3.11 and 3.14. Skill validation and packaging target Ubuntu with 3.12.
+
+See [Contributing](CONTRIBUTING.md) for build and test commands and [Security](SECURITY.md) for private reporting.

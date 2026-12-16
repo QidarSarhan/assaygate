@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 48 48" role="img" aria-label="AssayGate source marker">
+<style>path:last-child{animation:read 7s ease-in-out infinite}@keyframes read{40%,60%{transform:translateX(3px)}}@media (prefers-reduced-motion: reduce){path:last-child{animation:none}}</style>
+<rect width="48" height="48" rx="9" fill="#08695f"/>
+<path d="M13 8h17l6 6v26H13z" fill="#fffef9"/>
+<path d="M18 16h10m-10 5h13m-13 11h10" stroke="#182e30" stroke-width="2"/>
+<path d="M8 24h24v5H8z" fill="#e9804c"/>
+</svg>

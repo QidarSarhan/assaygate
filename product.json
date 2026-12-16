@@ -1,0 +1,130 @@
+{
+  "name": "assaygate",
+  "slug": "assaygate",
+  "display_name": "AssayGate",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "repo": "QidarSarhan/assaygate",
+  "description": "Render a single-token assay report from a selected local JSON file with source pointers and visible gaps.",
+  "short_description": "Trace token observations to supplied evidence",
+  "short_description_ar": "راجع إحالات الملاحظات عن الرمز الرقمي وأسباب نقص الأدلة",
+  "default_prompt": "Use $assaygate to render my selected evidence file and show its source pointers and UNPROVEN rows.",
+  "allow_implicit_invocation": false,
+  "keywords": [
+    "evidence",
+    "provenance",
+    "research",
+    "agent-skills",
+    "offline"
+  ],
+  "scope": "AssayGate is a research aid that reads selected local JSON evidence files, one token at a time. It never executes trades or holds keys or seeds. It offers no investment advice and makes no profit claims. Demo data is synthetic.",
+  "scope_ar": "AssayGate أداة بحثية تقرأ ملفات الأدلة المحلية التي تختارها بصيغة JSON، وتفحص رمزًا رقميًا واحدًا في كل مرة. لا تنفّذ صفقات ولا تحتفظ بمفاتيح خاصة أو عبارات استرداد. ولا تقدّم نصائح استثمارية أو وعودًا بالربح. بيانات المثال اصطناعية.",
+  "facts": {
+    "checks": {
+      "value": 7,
+      "label": "rubric rows"
+    },
+    "size": {
+      "value": 128,
+      "label": "KiB input limit"
+    },
+    "dependencies": {
+      "value": 0,
+      "label": "third-party packages"
+    }
+  },
+  "pipeline": [
+    {
+      "title": "Select a file",
+      "detail": "Read one local JSON file."
+    },
+    {
+      "title": "Match excerpts",
+      "detail": "Check values, line ranges and dates."
+    },
+    {
+      "title": "Review gaps",
+      "detail": "Show pointers and reasons for unresolved rows."
+    }
+  ],
+  "limits": [
+    "SOURCED means the submitted value matches a cited excerpt under the date rules. The CLI cannot authenticate sources.",
+    "UNPROVEN marks a gap such as a missing observation, conflicting values or an outdated source. Signals describe supplied data and do not predict returns."
+  ],
+  "limits_ar": [
+    "تعني SOURCED أن القيمة تطابق المقتطف المشار إليه وتستوفي شروط التاريخ. لا تتحقق الأداة من أصالة المصدر.",
+    "تعني UNPROVEN أن الدليل لا يكفي، مثلما يحدث عند غياب ملاحظة أو تعارض القيم أو تقادم المصدر. تصف المؤشرات البيانات المقدّمة ولا تتنبأ بالعائد."
+  ],
+  "story": {
+    "problem": "A token report may list a value without showing where it came from.",
+    "gap": "Missing flow data can look like zero in a summary.",
+    "solution": "AssayGate lists source IDs and line ranges and explains gaps.",
+    "motivation": "Compare the mint authority row with the missing flow in the synthetic demo.",
+    "value": [
+      {
+        "title": "Trace a value",
+        "detail": "Find its source and lines."
+      },
+      {
+        "title": "Check the date",
+        "detail": "Spot stale observations."
+      },
+      {
+        "title": "Keep gaps visible",
+        "detail": "Review each reason code."
+      }
+    ]
+  },
+  "story_ar": {
+    "problem": "قد يورد التقرير قيمة من دون أن يذكر مصدرها.",
+    "gap": "قد يبدو غياب بيانات التدفق كأن التدفق يساوي صفرًا.",
+    "solution": "تعرض الأداة معرّفات المصادر ونطاقات الأسطر وتشرح أسباب نقص الأدلة.",
+    "motivation": "قارن في المثال الاصطناعي بين صلاحية الإصدار وغياب بيانات التدفق.",
+    "value": [
+      {
+        "title": "تتبّع القيمة",
+        "detail": "راجع المصدر وأرقام السطور."
+      },
+      {
+        "title": "راجع التاريخ",
+        "detail": "تعرّف على البيانات القديمة."
+      },
+      {
+        "title": "افهم النقص",
+        "detail": "اقرأ سبب كل فجوة."
+      }
+    ]
+  },
+  "brand": {
+    "background": "#102232",
+    "surface": "#193449",
+    "primary": "#59dfbf",
+    "text": "#f4f9fc",
+    "muted": "#bfdae5",
+    "accent": "#59dfbf"
+  },
+  "evidence": [
+    {
+      "claim": "The CLI renders seven rows with source pointers and explicit gaps.",
+      "refs": [
+        "skills/assaygate/scripts/assaygate.py",
+        "skills/assaygate/references/evidence-format.md",
+        "tests/test_ledger.py"
+      ]
+    },
+    {
+      "claim": "The demo data is synthetic.",
+      "refs": [
+        "docs/demo/evidence.json",
+        "tests/test_facts.py"
+      ]
+    },
+    {
+      "claim": "Tested locally on Python 3.14 (earlier baseline); CI results for this revision are unverified. Host discovery remains UNPROVEN.",
+      "refs": [
+        "tests/test_cli.py",
+        "skills/assaygate/references/limits.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "assaygate",
+  "version": "0.1.0",
+  "description": "Render a single-token assay report from a selected local JSON file with source pointers and visible gaps.",
+  "contextFileName": "GEMINI.md"
+}
