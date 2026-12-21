@@ -4,6 +4,14 @@
 
 [العربية](README.ar.md) · v@@VERSION@@ · [Apache-2.0](LICENSE)
 
+## Quick install
+
+```bash
+npx skills add QidarSarhan/assaygate
+```
+
+[![skills.sh](https://skills.sh/b/QidarSarhan/assaygate)](https://skills.sh/QidarSarhan/assaygate)
+
 @@SCOPE@@
 
 ## Try the synthetic demo

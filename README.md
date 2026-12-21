@@ -5,6 +5,14 @@
 
 [العربية](README.ar.md) · v0.1.0 · [Apache-2.0](LICENSE)
 
+## Quick install
+
+```bash
+npx skills add QidarSarhan/assaygate
+```
+
+[![skills.sh](https://skills.sh/b/QidarSarhan/assaygate)](https://skills.sh/QidarSarhan/assaygate)
+
 AssayGate is a research aid that reads selected local JSON evidence files, one token at a time. It never executes trades or holds keys or seeds. It offers no investment advice and makes no profit claims. Demo data is synthetic.
 
 ## Try the synthetic demo
