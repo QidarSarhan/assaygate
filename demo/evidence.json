@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "synthetic": true,
+  "asset": {
+    "chain": "SYNTHETIC-CHAIN",
+    "identifier": "SYNTHETIC-TOKEN"
+  },
+  "as_of": "2026-12-12T12:00:00Z",
+  "sources": [
+    {
+      "id": "SYNTHETIC-SOURCE",
+      "observed_at": "2026-12-12T10:00:00Z",
+      "lines": [
+        "SYNTHETIC-CHAIN SYNTHETIC-TOKEN mint_authority=true",
+        "SYNTHETIC-CHAIN SYNTHETIC-TOKEN freeze_authority=false",
+        "SYNTHETIC-CHAIN SYNTHETIC-TOKEN holder_concentration=4720",
+        "SYNTHETIC-CHAIN SYNTHETIC-TOKEN liquidity_restrictions=restricted",
+        "SYNTHETIC-CHAIN SYNTHETIC-TOKEN deployer_history=2",
+        "SYNTHETIC-CHAIN SYNTHETIC-TOKEN paid_visibility=true"
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "check_id": "mint_authority",
+      "value": true,
+      "source_id": "SYNTHETIC-SOURCE",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "check_id": "freeze_authority",
+      "value": false,
+      "source_id": "SYNTHETIC-SOURCE",
+      "start_line": 2,
+      "end_line": 2
+    },
+    {
+      "check_id": "holder_concentration",
+      "value": 4720,
+      "source_id": "SYNTHETIC-SOURCE",
+      "start_line": 3,
+      "end_line": 3
+    },
+    {
+      "check_id": "liquidity_restrictions",
+      "value": "restricted",
+      "source_id": "SYNTHETIC-SOURCE",
+      "start_line": 4,
+      "end_line": 4
+    },
+    {
+      "check_id": "deployer_history",
+      "value": 2,
+      "source_id": "SYNTHETIC-SOURCE",
+      "start_line": 5,
+      "end_line": 5
+    },
+    {
+      "check_id": "paid_visibility",
+      "value": true,
+      "source_id": "SYNTHETIC-SOURCE",
+      "start_line": 6,
+      "end_line": 6
+    }
+  ]
+}

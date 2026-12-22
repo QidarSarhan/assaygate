@@ -4,32 +4,114 @@ const ar = document.documentElement.lang === "ar";
 const t = (en, arabic) => ar ? arabic : en;
 
 if (byId("packet")) {
-  const tabs = document.querySelectorAll("[data-row]");
+  const board = document.querySelector(".board");
+  const paths = byId("paths");
+  const rows = Array.from(document.querySelectorAll(".claim"));
+  const lines = Array.from(document.querySelectorAll(".line"));
+  const detail = byId("detail");
   const change = byId("change");
-  const mint = byId("excerpt").textContent;
-  const explanation = byId("meaning").textContent;
-  let included = true;
-  function inspect(row) {
-    const gap = row === 6 || (row === 0 && !included);
-    for (const tab of tabs) tab.setAttribute("aria-pressed", Number(tab.dataset.row) === row);
-    byId("status").textContent = gap ? "UNPROVEN" : "SOURCED";
-    byId("pointer").textContent = gap ? "—" : "SYNTHETIC-SOURCE · " + (row === 0 ? "1–1" : "6–6");
-    byId("excerpt").textContent = gap ? "MISSING_OBSERVATION" :
-      row === 0 ? mint : "SYNTHETIC-CHAIN SYNTHETIC-TOKEN paid_visibility=true";
-    byId("meaning").textContent = row === 6 ?
-      t("No flow observation was supplied. The missing value cannot be read as zero.", "لم تُقدَّم ملاحظة عن التدفق. لا يعني غياب القيمة أنها صفر.") :
-      row === 5 ? t("Line 6 reports paid visibility. It provides no evidence of net flow.", "يشير السطر 6 إلى ظهور مدفوع ولا يقدّم دليلًا على صافي التدفق.") :
-      included ? explanation : t("The excerpt remains, but its observation is gone. A line alone cannot fill the row.", "بقي المقتطف بعد حذف الملاحظة. لا يكفي السطر وحده لإثبات البند.");
+  const mobile = matchMedia("(max-width: 800px)");
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const prefix = document.querySelector(".prefix").textContent;
+  let current = rows[0], included = true;
+  const citation = row => row === rows[0] && !included ? 0 : Number(row.dataset.source);
+  function draw(animate) {
+    paths.replaceChildren();
+    if (mobile.matches) return;
+    const box = board.getBoundingClientRect();
+    function shape(tag,attrs) {
+      const el = document.createElementNS(paths.namespaceURI,tag);
+      for (const [key,value] of Object.entries(attrs)) el.setAttribute(key,value);
+      paths.appendChild(el);
+      return el;
+    }
+    const order = rows.filter(row => row !== current).concat(current);
+    for (const row of order) {
+      const n = citation(row), active = row === current;
+      const a = row.getBoundingClientRect(), b = lines[(n || 1) - 1].getBoundingClientRect();
+      const x = (ar ? a.left : a.right) - box.left, y = a.top + a.height/2 - box.top;
+      const dx = (ar ? b.right : b.left) - box.left - x;
+      const end = x + dx * (n ? 1 : .39);
+      const ey = n ? b.top + b.height/2 - box.top : y;
+      const d = 'M'+x+' '+y+' C'+(x+dx*.5)+' '+y+' '+(end-dx*.5)+' '+ey+' '+end+' '+ey;
+      const color = !n ? "#d87928" : active ? "#6a3df2" : "#bdb2dd";
+      if (active && n) shape('path',{d,stroke:color,'stroke-width':10,opacity:.09});
+      const wire = shape('path',{d,stroke:color,'stroke-width':active ? 3 : 1.6,'stroke-dasharray':n?'none':'5 6'});
+      if (active && animate && !motion.matches && n) {
+        const len = wire.getTotalLength();
+        wire.animate([{strokeDasharray:len,strokeDashoffset:len},{strokeDasharray:len,strokeDashoffset:0}],{duration:470,easing:'ease-in-out'});
+      }
+      for (const [cx,cy] of [[x,y],[end,ey]]) {
+        if (active) shape('circle',{cx,cy,r:11,fill:color,opacity:.14});
+        shape('circle',{cx,cy,r:active?5.7:n?3.1:4.4,stroke:color,'stroke-width':active?2.7:1.6,fill:active&&n?color:'#fff'});
+        if (active && n) shape('circle',{cx,cy,r:2.2,fill:'#fff'});
+      }
+      if (!n) shape('path',{d:'M'+(end-3)+' '+(ey-3)+'l6 6m0 -6l-6 6',stroke:color,'stroke-width':1.8});
+    }
   }
-  for (const tab of tabs) tab.onclick = () => inspect(Number(tab.dataset.row));
-  change.onclick = () => {
-    included = !included;
-    change.textContent = included ? t("Remove mint observation", "احذف ملاحظة الإصدار") :
-      t("Restore mint observation", "استعد ملاحظة الإصدار");
-    const counts = included ? [6,1,5] : [5,2,4];
-    document.querySelectorAll(".totals b").forEach((b,i) => b.textContent = counts[i]);
-    inspect(0);
-  };
+  function place() {
+    if (mobile.matches) current.after(detail);
+    else document.querySelector('.source-pane').append(detail);
+  }
+  function inspect(row,animate=true) {
+    current = row;
+    const n = citation(row);
+    for (const item of rows) item.setAttribute("aria-pressed",String(item===row));
+    lines.forEach((line,i)=>line.classList.toggle("lit",i===n-1));
+    detail.classList.toggle("gap",!n);
+    byId("status").textContent = n ? "SOURCED" : "UNPROVEN";
+    byId("pointer").textContent = n ? "SYNTHETIC-SOURCE · "+n+"–"+n : t("No citation","بلا إحالة");
+    byId("excerpt").textContent = n ? prefix+" "+lines[n-1].querySelector("code").textContent : "MISSING_OBSERVATION";
+    byId("meaning").textContent = !included && row===rows[0] ?
+      t("The source line remains. Without an observation, there is no value to check.","ما زال السطر في المصدر. بعد حذف الملاحظة لم تعد هناك قيمة لمقارنتها به.") : row.dataset.note;
+    place();
+    draw(animate);
+    if (animate && !motion.matches && (mobile.matches || !n)) {
+      detail.animate([{backgroundColor:n?"#e1d7ff":"#ffe8c6"},{backgroundColor:getComputedStyle(detail).backgroundColor}],{duration:420});
+    }
+  }
+  rows.forEach((row,i)=>{
+    row.addEventListener("click",()=>inspect(row));
+    row.addEventListener("keydown",event=>{
+      const index = {ArrowUp:(i+6)%7,ArrowDown:(i+1)%7,Home:0,End:6}[event.key];
+      if (index===undefined) return;
+      event.preventDefault();
+      inspect(rows[index]);
+      rows[index].focus();
+    });
+  });
+  const icon = rows[0].querySelector(".state").cloneNode(true);
+  change.addEventListener("click",()=>{
+    included=!included;
+    rows[0].classList.toggle("gap",!included);
+    rows[0].querySelector(".state").replaceWith((included?icon:rows[5].querySelector(".state")).cloneNode(true));
+    change.querySelector("span").textContent = included?t("Remove mint observation","احذف ملاحظة الإصدار"):t("Restore mint observation","أعِد ملاحظة الإصدار");
+    const counts = included?[6,1,5]:[5,2,4];
+    document.querySelectorAll(".totals b").forEach((b,i)=>b.textContent=counts[i]);
+    inspect(rows[0]);
+    if (mobile.matches) rows[0].focus();
+  });
+  mobile.addEventListener("change",()=>{place();draw(false)});
+  motion.addEventListener("change",()=>draw(false));
+  new ResizeObserver(()=>draw(false)).observe(board);
+  inspect(current,false);
+  document.fonts.ready.then(()=>draw(true));
+}
+
+for (const button of document.querySelectorAll(".copy")) {
+  button.addEventListener("click",async()=>{
+    const text = button.closest(".cmd").querySelector("code");
+    const label = button.querySelector("span");
+    try {
+      await navigator.clipboard.writeText(text.textContent);
+      label.textContent=t("Copied","تم النسخ");
+    } catch {
+      const selection = window.getSelection();
+      selection.selectAllChildren(text);
+      label.textContent=t("Press Ctrl+C","اضغط Ctrl+C");
+    }
+    setTimeout(()=>label.textContent=t("Copy","نسخ"),2200);
+  });
 }
 
 if (byId("game")) {

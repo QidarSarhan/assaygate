@@ -2,20 +2,21 @@
 <html lang="ar" dir="rtl"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'sha256-58BzXi4oQYk72hYUzYE7mltGjPNvecAYNv/g1QHJZ0k='; base-uri 'none'; form-action 'none'">
 <title>AssayGate · شرح دون اتصال</title>
-<style>body{max-width:52rem;margin:3rem auto;padding:0 5%;background:#f8f6ee;color:#182e30;font:18px/1.8 Arial,sans-serif;overflow-wrap:anywhere}h1,h2,.eyebrow{color:#08695f}pre,ol{background:white;border-inline-start:4px solid #08695f;padding:1.3rem 2.5rem;white-space:pre-wrap;font-size:15px}code{font-family:Consolas,monospace}</style>
+<style>body{max-width:52rem;margin:2rem auto;padding:0 5%;background:#faf9ff;color:#221e35;font:18px/1.75 Arial,sans-serif;overflow-wrap:anywhere}h1,h2,.eyebrow{color:#5033b3}pre,ol{background:white;border-inline-start:4px solid #6744dc;padding:1.2rem 1.8rem;white-space:pre-wrap;font-size:15px}code{font-family:Consolas,monospace}h1{font:normal 2.8rem Georgia,serif}li{margin-block:.6rem}bdi{direction:ltr}.scope{border-top:1px solid #cdc7e3;padding-top:1rem}</style>
 </head><body id="top"><strong>AssayGate · v0.1.0</strong>
 <main id="main"><section class="wrap narrow block"><span class="eyebrow">شرح تطبيقي · بيانات خيالية</span>
+
 <h1>تتبّع مسار الأدلة</h1>
-<p class="lead">هذا هو المثال الخيالي المرفق. نُقل تقرير Markdown المتوقع أدناه من المستودع، ولا تُنفّذ الصفحة أي أوامر.</p>
+<p class="lead">تتبّع الأسطر الستة في المثال المرفق وقارنها بالتقرير الذي أخرجته الأداة. لا تُشغّل هذه الصفحة أي أوامر.</p>
 <pre dir="ltr"><code>python3 -I skills/assaygate/scripts/assaygate.py demo</code></pre>
 <h2>افتح المصدر</h2><p>في ملف <bdi>docs/demo/evidence.json</bdi>، ابدأ عدّ عناصر المصفوفة <bdi>lines</bdi> من 1. تشير الأرقام إلى ترتيب العناصر داخل المصدر، لا إلى أسطر الملف نفسه.</p>
 <ol class="source" dir="ltr"><li><code>SYNTHETIC-CHAIN SYNTHETIC-TOKEN mint_authority=true</code></li><li><code>SYNTHETIC-CHAIN SYNTHETIC-TOKEN freeze_authority=false</code></li><li><code>SYNTHETIC-CHAIN SYNTHETIC-TOKEN holder_concentration=4720</code></li><li><code>SYNTHETIC-CHAIN SYNTHETIC-TOKEN liquidity_restrictions=restricted</code></li><li><code>SYNTHETIC-CHAIN SYNTHETIC-TOKEN deployer_history=2</code></li><li><code>SYNTHETIC-CHAIN SYNTHETIC-TOKEN paid_visibility=true</code></li></ol>
 <h2>قارن بنود التقرير</h2>
 <p>يفيد السطر 1 بوجود صلاحية إصدار الرموز، ويشير السطر 6 إلى ظهور مدفوع. يظهر البندان في سجل إشارات الخطر. أما السطر 2 فينفي وجود صلاحية التجميد، لذا يوثّق التقرير القيمة من دون إدراجها ضمن الإشارات.</p>
 <p>ابحث عن <bdi>MISSING_OBSERVATION</bdi>. لا توجد ملاحظة لصافي التدفق خلال 24 ساعة. يظلّ البند في جدول الفحص ويُحتسب ضمن البنود غير المُثبتة.</p>
-<h3>تقرير Markdown المتوقع · النص الأصلي للأداة</h3>
+<h3>تقرير Markdown كما تعرضه الأداة</h3>
 <pre dir="ltr" lang="en"><code># Assay Report
 
 **SYNTHETIC**
@@ -57,11 +58,12 @@ As of: 2026-12-12T12:00:00Z
 6 SOURCED / 1 UNPROVEN / 5 reported risk signals
 
 Research record limited to supplied excerpts. Source authenticity, accuracy and completeness are unproven. This is not investment advice.</code></pre>
-<h2>طابق الأعداد</h2>
+<h2>راجِع الحصيلة</h2>
 <pre dir="ltr"><code>python3 -I skills/assaygate/scripts/assaygate.py demo --format json</code></pre>
-<p>قارن <bdi>honesty_ledger</bdi> في تقرير JSON بسطر الأعداد في نهاية التقرير أعلاه. يطابق المقتطف التالي مخرجات JSON للمثال المرفق.</p>
+<p>قارن أعداد البنود في <bdi>honesty_ledger</bdi> بالحصيلة الواردة في نهاية التقرير. هذا المقتطف من مخرجات المثال بصيغة JSON.</p>
 <pre dir="ltr"><code>  "honesty_ledger": {
     "sourced": 6,
     "unproven": 1,
     "reported_risk_signals": 5
-  },</code></pre></section></main></body></html>
+  },</code></pre>
+<p class="scope">أداة للمساعدة في البحث. بيانات المثال اصطناعية. لا تنفّذ الأداة صفقات ولا تحتفظ بمفاتيح أو عبارات استرداد، ولا تقدّم نصائح استثمارية أو وعودًا بالربح.</p></section></main></body></html>

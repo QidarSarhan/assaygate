@@ -26,20 +26,19 @@
 <header><div class="wrap mast">
 <a class="brand" href="../index.html"><img src="../../assets/mark.svg" width="39" height="39" alt="">AssayGate</a>
 <nav aria-label="التنقل الرئيسي">
-<a href="../index.html#demo">التجربة</a>
-<a href="../walkthrough.html">الشرح التطبيقي</a>
-<a href="../play/index.html">اللعبة</a>
-<a href="../index.html#install">التثبيت</a>
-</nav>
-<a class="locale" href="../../play/index.html" lang="en" hreflang="en">English</a>
-</div></header>
-<main id="main"><section class="wrap narrow block" id="game"><span class="eyebrow">اللعبة · ملف خيالي</span>
+<a href="../index.html#demo">المثال</a>
+<a href="../walkthrough.html">الشرح</a>
+<a href="../play/index.html" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M8 5h8c4 0 5 5 6 12 0 3-3 3-5 1l-2-2H9l-2 2c-2 2-5 2-5-1C3 10 4 5 8 5Z"/><path d="M6 10.5h4M8 8.5v4M15 11.5h.1M18 9h.1"/></svg>اللعبة</a>
+</nav><div class="tools"><a class="run" href="../index.html#install"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="m4 6 6 6-6 6m9 0h7"/></svg>شغّل محليًا</a>
+<a class="locale" href="../../play/index.html" lang="en" hreflang="en"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>English</a>
+</div></div></header>
+<main id="main" tabindex="-1"><section class="wrap narrow block" id="game"><span class="eyebrow">اللعبة · بيانات اصطناعية</span>
 <h1>ابحث عن السطر</h1>
-<p class="lead">اختر السطر الذي يدعم الملاحظة. إذا لم تجد سطرًا مطابقًا، فاترك المعلومة دون إثبات. خذ وقتك.</p>
+<p class="lead">اختر السطر الذي يدعم الملاحظة. إن لم تجد ما يدعمها، اختر «لا يوجد سطر مطابق».</p>
 <div class="sheet"><div class="bar"><strong id="round"></strong><span class="stamp" dir="ltr">SYNTHETIC</span></div>
 <h2 id="question" tabindex="-1"></h2>
 <div id="choices"><button dir="ltr" data-line="0"><b>1</b> <code>SYNTHETIC-CHAIN SYNTHETIC-TOKEN mint_authority=true</code></button><button dir="ltr" data-line="1"><b>2</b> <code>SYNTHETIC-CHAIN SYNTHETIC-TOKEN freeze_authority=false</code></button><button dir="ltr" data-line="2"><b>3</b> <code>SYNTHETIC-CHAIN SYNTHETIC-TOKEN holder_concentration=4720</code></button><button dir="ltr" data-line="3"><b>4</b> <code>SYNTHETIC-CHAIN SYNTHETIC-TOKEN liquidity_restrictions=restricted</code></button><button dir="ltr" data-line="4"><b>5</b> <code>SYNTHETIC-CHAIN SYNTHETIC-TOKEN deployer_history=2</code></button><button dir="ltr" data-line="5"><b>6</b> <code>SYNTHETIC-CHAIN SYNTHETIC-TOKEN paid_visibility=true</code></button>
-<button data-line="6">لا يوجد سطر مطابق · غير مُثبت</button></div>
+<button data-line="6">لا يوجد سطر مطابق · <bdi>UNPROVEN</bdi></button></div>
 <p role="status" id="feedback"></p>
 <div class="actions"><button class="primary" hidden id="next">الملاحظة التالية</button><button id="reset">ابدأ من جديد</button></div>
 <noscript>فعّل جافاسكربت لتشغيل اللعبة.</noscript></div>
@@ -47,7 +46,7 @@
 <footer><div class="wrap foot">
 <div><a class="brand" href="#top"><img src="../../assets/mark.svg" width="36" height="36" alt="">AssayGate</a>
 <p>OmniMesh · <bdi>v0.1.0</bdi> · <bdi>Apache-2.0</bdi></p>
-<small>مسودة داخلية. الاسم مؤقت ريثما تكتمل مراجعة العلامة التجارية والنطاق.</small></div>
+<small>أداة بحثية · بيانات المثال اصطناعية</small></div>
 <div><strong>مكتب البحث</strong><a href="../walkthrough.html">نموذج التقرير</a><a href="../index.html#limits">النطاق والحدود</a><a href="../index.html#faq">أسئلة شائعة</a></div>
 <div><strong>عائلة المنتجات</strong>
 <a href="../family.html#attestwright">AttestWright</a><a href="../family.html#archiveproof">ArchiveProof</a><a href="../family.html#amendcash">AmendCash</a></div>

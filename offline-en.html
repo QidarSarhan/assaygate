@@ -2,20 +2,21 @@
 <html lang="en" dir="ltr"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'sha256-58BzXi4oQYk72hYUzYE7mltGjPNvecAYNv/g1QHJZ0k='; base-uri 'none'; form-action 'none'">
 <title>AssayGate · Offline walkthrough</title>
-<style>body{max-width:52rem;margin:3rem auto;padding:0 5%;background:#f8f6ee;color:#182e30;font:18px/1.8 Arial,sans-serif;overflow-wrap:anywhere}h1,h2,.eyebrow{color:#08695f}pre,ol{background:white;border-inline-start:4px solid #08695f;padding:1.3rem 2.5rem;white-space:pre-wrap;font-size:15px}code{font-family:Consolas,monospace}</style>
+<style>body{max-width:52rem;margin:2rem auto;padding:0 5%;background:#faf9ff;color:#221e35;font:18px/1.75 Arial,sans-serif;overflow-wrap:anywhere}h1,h2,.eyebrow{color:#5033b3}pre,ol{background:white;border-inline-start:4px solid #6744dc;padding:1.2rem 1.8rem;white-space:pre-wrap;font-size:15px}code{font-family:Consolas,monospace}h1{font:normal 2.8rem Georgia,serif}li{margin-block:.6rem}bdi{direction:ltr}.scope{border-top:1px solid #cdc7e3;padding-top:1rem}</style>
 </head><body id="top"><strong>AssayGate · v0.1.0</strong>
 <main id="main"><section class="wrap narrow block"><span class="eyebrow">Synthetic walkthrough · fictional data</span>
+
 <h1>Read the evidence trail</h1>
-<p class="lead">This is the bundled fictional example. The expected Markdown below comes from the repository. No command runs on this page.</p>
+<p class="lead">Follow the six excerpt lines through the bundled example. The report below is recorded CLI output. No command runs on this page.</p>
 <pre dir="ltr"><code>python3 -I skills/assaygate/scripts/assaygate.py demo</code></pre>
 <h2>Open the source</h2><p>In <bdi>docs/demo/evidence.json</bdi>, count the entries in the source’s <bdi>lines</bdi> array starting at 1. These numbers refer to entries, not file lines.</p>
 <ol class="source" dir="ltr"><li><code>SYNTHETIC-CHAIN SYNTHETIC-TOKEN mint_authority=true</code></li><li><code>SYNTHETIC-CHAIN SYNTHETIC-TOKEN freeze_authority=false</code></li><li><code>SYNTHETIC-CHAIN SYNTHETIC-TOKEN holder_concentration=4720</code></li><li><code>SYNTHETIC-CHAIN SYNTHETIC-TOKEN liquidity_restrictions=restricted</code></li><li><code>SYNTHETIC-CHAIN SYNTHETIC-TOKEN deployer_history=2</code></li><li><code>SYNTHETIC-CHAIN SYNTHETIC-TOKEN paid_visibility=true</code></li></ol>
 <h2>Read across the report</h2>
 <p>Line 1 reports mint authority and line 6 reports paid visibility. Both appear in the Red-Flag Ledger. Line 2 reports a false value for freeze authority. It is sourced but does not trigger that rule.</p>
 <p>Look for <bdi>MISSING_OBSERVATION</bdi>. No observation covers net flow over 24 hours. The missing row stays in the rubric and contributes to the UNPROVEN count.</p>
-<h3>Expected Markdown · original CLI text</h3>
+<h3>Markdown output from the CLI</h3>
 <pre dir="ltr" lang="en"><code># Assay Report
 
 **SYNTHETIC**
@@ -64,4 +65,5 @@ Research record limited to supplied excerpts. Source authenticity, accuracy and 
     "sourced": 6,
     "unproven": 1,
     "reported_risk_signals": 5
-  },</code></pre></section></main></body></html>
+  },</code></pre>
+<p class="scope">AssayGate is a research aid. Demo data is synthetic. It never executes trades or holds keys or seed phrases. It offers no investment advice and makes no profit claims.</p></section></main></body></html>

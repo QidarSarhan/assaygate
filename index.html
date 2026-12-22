@@ -11,10 +11,7 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="assets/site.css">
-<link rel="stylesheet" href="assets/motion-kit.css">
 <script defer src="assets/site.js"></script>
-<script defer src="assets/mk-config.js"></script>
-<script defer src="assets/motion-kit.js"></script>
 <link rel="canonical" href="https://qidarsarhan.github.io/assaygate/">
 <meta property="og:url" content="https://qidarsarhan.github.io/assaygate/">
 <link rel="alternate" hreflang="en" href="https://qidarsarhan.github.io/assaygate/">
@@ -29,64 +26,65 @@
 <header><div class="wrap mast">
 <a class="brand" href="index.html"><img src="assets/mark.svg" width="39" height="39" alt="">AssayGate</a>
 <nav aria-label="Main">
-<a href="index.html#demo">Demo</a>
+<a href="index.html#demo" aria-current="page">Demo</a>
 <a href="walkthrough.html">Walkthrough</a>
-<a href="play/index.html">Arcade</a>
-<a href="index.html#install">Install</a>
-</nav>
-<a class="locale" href="ar/index.html" lang="ar" hreflang="ar">العربية</a>
-</div></header>
-<main id="main"><section class="hero wrap" id="demo">
-<div><span class="eyebrow">Single-token research</span>
-<h1>Trace a claim<br>to its <em>source.</em></h1>
-<p class="lead">AssayGate turns a local JSON file into a research report. Explore three example rows below. The full report lists source IDs and line ranges where supplied, and gives reasons for gaps.</p>
-<div class="actions"><a class="primary" href="walkthrough.html">Read the walkthrough <span>↗</span></a><a href="#install">Run locally</a></div>
-<p class="note">Try paid visibility, then net flow. Which one has a line you can cite?</p></div>
-<article class="sheet" id="packet">
-<div class="bar"><strong>Evidence desk</strong><span class="stamp">Fictional packet</span></div>
-<div class="tabs"><button data-row="0" aria-pressed="true">Mint authority</button><button data-row="5" aria-pressed="false">Paid visibility</button><button data-row="6" aria-pressed="false">24h net flow</button></div>
-<div class="readout" aria-live="polite">
-<div class="between"><strong id="status" dir="ltr">SOURCED</strong><bdi id="pointer">SYNTHETIC-SOURCE · 1–1</bdi></div>
-<code id="excerpt" dir="ltr">SYNTHETIC-CHAIN SYNTHETIC-TOKEN mint_authority=true</code>
-<p id="meaning">The packet reports mint authority. The cited line matches the supplied value.</p></div>
-<button class="toggle" id="change">Remove mint observation</button>
-<div class="totals" aria-live="polite"><div><b>6</b>Sourced</div><div><b>1</b>Unproven</div><div><b>5</b>Reported signals</div></div>
-<noscript><a href="walkthrough.html">Read the static demo</a></noscript></article></section>
-<div class="tint"><section class="wrap block" id="how"><span class="eyebrow">How it works</span><h2>From excerpt to ledger</h2>
-<div class="grid">
-<div><h3>Prepare the packet</h3><p>For one token, pair each observation with a source ID and an inclusive range of line numbers. Keep the originals for review.</p></div>
-<div><h3>Check the match</h3><p>The CLI checks the chain, token, field and value against the cited text. A source dated after the report or more than 30 days before it leaves a gap.</p></div>
-<div><h3>Review the exceptions</h3><p>Read all seven rows in Markdown or JSON. A separate ledger lists reported risk signals. Missing or conflicting evidence stays visible with a reason.</p></div>
-</div><a href="play/index.html">Practice matching lines in the arcade ↗</a></section></div>
-<section class="wrap block split" id="fit"><div><span class="eyebrow">Who it’s for</span><h2>A second look at your notes</h2></div>
-<div><h3>For independent token researchers</h3><p>When you revisit a report, you can tell which excerpt supported a claim and which question still needs work.</p>
-<h3>When it won’t fit</h3><p>If you need a live scanner, a wallet dashboard, a portfolio assessment or a trading recommendation, this tool cannot provide it.</p></div></section>
-<section class="wrap block" id="strategy"><span class="eyebrow">Strategy canvas</span><h2>Where we put the emphasis</h2>
-<p>Illustrative team judgment about two ways of working. These are design priorities, with no measured competitor results.</p>
-<table><thead><tr><th>Priority</th><th>Loose notes</th><th>AssayGate</th></tr></thead><tbody>
-<tr><th scope="row">Free-form context</th><td>High</td><td>Low</td></tr><tr><th scope="row">Exact line references</th><td>Variable</td><td>High</td></tr><tr><th scope="row">Explicit gaps</th><td>Variable</td><td>High</td></tr><tr><th scope="row">Separate paid visibility</th><td>Variable</td><td>High</td></tr>
-</tbody></table></section>
-<div class="dark"><section class="wrap block split" id="limits"><div><span class="eyebrow">Limits and boundaries</span><h2>A research aid. Not financial advice.</h2></div>
-<div><p>AssayGate never executes trades, holds keys or seed phrases, or gives investment advice. It makes no price forecasts. Never include credentials or account exports.</p><p>SOURCED means the submitted text matched under the rubric. Authenticity, accuracy and completeness remain unproven. A flag reflects a rule in the report and says nothing conclusive about the token.</p></div></section></div>
-<section class="wrap block" id="install"><span class="eyebrow">Install · local CLI</span><h2>Start with the bundled packet</h2>
-<p>With a local copy of the product, open its root directory. Use Python 3.8+ with the standard library. On Windows replace <bdi>python3 -I</bdi> with <bdi>py -3 -I</bdi>.</p>
-<pre dir="ltr"><code>python3 -I skills/assaygate/scripts/assaygate.py demo
-python3 -I skills/assaygate/scripts/assaygate.py demo --format json</code></pre>
-<p>For your own packet, replace the sample path with a relative JSON path under the working directory. Reports print to standard output.</p>
-<pre dir="ltr"><code>python3 -I skills/assaygate/scripts/assaygate.py validate examples/sample-token.json --fail-on-unproven
-python3 -I skills/assaygate/scripts/assaygate.py render examples/sample-token.json --format markdown</code></pre>
-<small>Public distribution and host support remain unverified.</small></section>
-<section class="wrap block split" id="faq"><h2>Frequently asked questions</h2><div>
+<a href="play/index.html"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M8 5h8c4 0 5 5 6 12 0 3-3 3-5 1l-2-2H9l-2 2c-2 2-5 2-5-1C3 10 4 5 8 5Z"/><path d="M6 10.5h4M8 8.5v4M15 11.5h.1M18 9h.1"/></svg>Arcade</a>
+</nav><div class="tools"><a class="run" href="index.html#install"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="m4 6 6 6-6 6m9 0h7"/></svg>Run locally</a>
+<a class="locale" href="ar/index.html" lang="ar" hreflang="ar"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>العربية</a>
+</div></div></header>
+<main id="main" tabindex="-1"><section id="demo">
+<div class="intro wrap">
+<h1>Trace a claim to its <span>source.</span></h1>
+<p>AssayGate checks seven claims about one token against a local JSON file. <br>Select a report row to see the exact line behind it.</p>
+</div>
+<article class="wrap" id="packet" aria-label="Interactive synthetic demo">
+<div class="board">
+<section class="report pane">
+<div class="bar"><h2><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8m-8 4h6"/></svg>Assay report</h2><span class="stamp"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M9 3h6M10 3v6L4 19q-1 2 2 2h12q3 0 2-2L14 9V3M8 14h8"/></svg>Synthetic demo</span></div>
+<div class="rows"><button class="claim" data-row="0" aria-pressed="true" aria-controls="detail" data-note="Line 1 matches the reported mint authority." data-source="1"><span class="rowname">Mint authority</span><bdi class="state"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>SOURCED</span></bdi></button>
+<button class="claim" data-row="1" aria-pressed="false" aria-controls="detail" data-note="Line 2 says false. The value has a source and triggers no signal." data-source="2"><span class="rowname">Freeze authority</span><bdi class="state"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>SOURCED</span></bdi></button>
+<button class="claim" data-row="2" aria-pressed="false" aria-controls="detail" data-note="Line 3 gives the top ten holders’ share as 4,720 basis points." data-source="3"><span class="rowname">Top 10 holders (bps)</span><bdi class="state"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>SOURCED</span></bdi></button>
+<button class="claim" data-row="3" aria-pressed="false" aria-controls="detail" data-note="Line 4 records a restriction on liquidity." data-source="4"><span class="rowname">Liquidity restrictions</span><bdi class="state"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>SOURCED</span></bdi></button>
+<button class="claim" data-row="4" aria-pressed="false" aria-controls="detail" data-note="Line 5 records two earlier failed launches." data-source="5"><span class="rowname">Prior failed launches</span><bdi class="state"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>SOURCED</span></bdi></button>
+<button class="claim gap" data-row="6" aria-pressed="false" aria-controls="detail" data-note="The file gives no 24-hour flow observation. A zero would need evidence of its own." data-source="0"><span class="rowname">24h net flow</span><bdi class="state"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="12" r="9" stroke-dasharray="3 3.25"/><path d="M9 12h6"/></svg><span>UNPROVEN</span></bdi></button>
+<button class="claim" data-row="5" aria-pressed="false" aria-controls="detail" data-note="Line 6 reports paid visibility. It says nothing about net flow." data-source="6"><span class="rowname">Paid visibility</span><bdi class="state"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>SOURCED</span></bdi></button></div>
+<div class="totals" aria-live="polite"><span><b>6</b> sourced</span><span><b>1</b> unproven</span><span><b>5</b> reported signals</span></div>
+</section>
+<svg id="paths" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"></svg>
+<section class="source-pane pane"><div class="bar"><h2><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M8 4H6a2 2 0 0 0-2 2v4l-2 2 2 2v4a2 2 0 0 0 2 2h2M16 4h2a2 2 0 0 1 2 2v4l2 2-2 2v4a2 2 0 0 1-2 2h-2M12 9v.2m0 5.6v.2"/></svg>Source excerpt</h2><a class="file" dir="ltr" href="demo/evidence.json" download>evidence.json</a></div>
+<div class="editor" dir="ltr" lang="en">
+<div class="prefix">SYNTHETIC-CHAIN SYNTHETIC-TOKEN</div>
+<div class="line lit" data-line="1"><span>1</span><code>mint_authority<em>=</em><b>true</b></code></div>
+<div class="line" data-line="2"><span>2</span><code>freeze_authority<em>=</em><b>false</b></code></div>
+<div class="line" data-line="3"><span>3</span><code>holder_concentration<em>=</em><b>4720</b></code></div>
+<div class="line" data-line="4"><span>4</span><code>liquidity_restrictions<em>=</em><b>restricted</b></code></div>
+<div class="line" data-line="5"><span>5</span><code>deployer_history<em>=</em><b>2</b></code></div>
+<div class="line" data-line="6"><span>6</span><code>paid_visibility<em>=</em><b>true</b></code></div>
+</div>
+<div id="detail" aria-live="polite" aria-atomic="true"><div class="ref"><bdi id="status">SOURCED</bdi><bdi id="pointer">SYNTHETIC-SOURCE · 1–1</bdi></div>
+<code id="excerpt" dir="ltr">SYNTHETIC-CHAIN SYNTHETIC-TOKEN mint_authority=true</code><p id="meaning">Line 1 matches the reported mint authority.</p></div>
+</section></div>
+<div class="board-tools"><button id="change"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg><span>Remove mint observation</span></button>
+<a href="walkthrough.html"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Read the walkthrough</a></div>
+<noscript><a href="walkthrough.html">Read the static demo</a></noscript></article></section><div class="bodycopy wrap">
+<section class="split" id="how"><div><span class="eyebrow">How it works</span><h2>What counts as evidence?</h2><a class="action" href="play/index.html"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M8 5h8c4 0 5 5 6 12 0 3-3 3-5 1l-2-2H9l-2 2c-2 2-5 2-5-1C3 10 4 5 8 5Z"/><path d="M6 10.5h4M8 8.5v4M15 11.5h.1M18 9h.1"/></svg>Play Line finder</a></div>
+<div class="steps"><article><h3>Cite the excerpt</h3><p>Pair each observation with a source ID and a line range. Line 1 is the first entry in that source’s <code>lines</code> array. Keep the original source for review.</p></article>
+<article><h3>Check the value and date</h3><p>The chain, token, field and value must match the cited text. A source dated after the report or more than 30 days before it leaves the row UNPROVEN.</p></article>
+<article id="strategy"><h3>Separate matches from risk signals</h3><p>Six rows match, yet only five appear in the Red-Flag Ledger. Line 2 says <code>freeze_authority=false</code>. That matches the observation, but the rule flags only <code>true</code>.</p></article></div></section>
+<section id="install" class="split"><div><span class="eyebrow">Local CLI</span><h2>Run the demo locally</h2><p>From the root of the <a href="https://github.com/QidarSarhan/assaygate">AssayGate repository</a>, use Python 3.8+ and its standard library. On Windows, replace <bdi>python3 -I</bdi> with <bdi>py -3 -I</bdi>.</p><a href="walkthrough.html">See the full report</a></div>
+<div><div class="cmd"><div><strong>Markdown report</strong><button class="copy"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H4a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h10a1 1 0 0 1 1 1v1"/></svg><span>Copy</span></button></div><pre dir="ltr"><code>python3 -I skills/assaygate/scripts/assaygate.py demo</code></pre></div><div class="cmd"><div><strong>JSON report</strong><button class="copy"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H4a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h10a1 1 0 0 1 1 1v1"/></svg><span>Copy</span></button></div><pre dir="ltr"><code>python3 -I skills/assaygate/scripts/assaygate.py demo --format json</code></pre></div><details><summary>Check your own evidence file</summary><p>Use a relative path to a regular UTF-8 JSON file up to 128 KiB under the working directory. The CLI writes to standard output. Keep credentials out of the file.</p><div class="cmd"><div><strong>Validate</strong><button class="copy"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H4a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h10a1 1 0 0 1 1 1v1"/></svg><span>Copy</span></button></div><pre dir="ltr"><code>python3 -I skills/assaygate/scripts/assaygate.py validate --fail-on-unproven -- examples/sample-token.json</code></pre></div><div class="cmd"><div><strong>Render</strong><button class="copy"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H4a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h10a1 1 0 0 1 1 1v1"/></svg><span>Copy</span></button></div><pre dir="ltr"><code>python3 -I skills/assaygate/scripts/assaygate.py render --format json -- examples/sample-token.json</code></pre></div></details></div></section>
+<section class="split" id="fit"><div><span class="eyebrow">Scope and limits</span><h2>For token researchers</h2></div><div id="limits"><p>AssayGate is a research aid. Demo data is synthetic. It never executes trades or holds keys or seed phrases. It offers no investment advice and makes no profit claims.</p><p>SOURCED means a value matches the submitted excerpt under the date rules. AssayGate cannot confirm that the source is authentic, accurate or complete. The CLI reads one token at a time and makes no network requests.</p></div></section>
+<section class="split" id="faq"><h2>Common questions</h2><div>
 <details><summary>Does the CLI follow citations?</summary><p>No. It reads local excerpts. A citation URL is inert and omitted from the report.</p></details>
 <details><summary>Is a missing flow the same as zero?</summary><p>No. Zero is a value that needs evidence. The fictional packet supplies no flow observation, so the result is UNPROVEN.</p></details>
 <details><summary>Why separate paid visibility?</summary><p>Paid visibility has its own row. It can share a source with other observations. It cannot establish holder concentration or net flow.</p></details>
 <details><summary>What does validation return?</summary><p>Completion returns 0. With <bdi>--fail-on-unproven</bdi>, a gap returns 1. Errors return 2.</p></details>
-</div></section></main>
+</div></section></div></main>
 <footer><div class="wrap foot">
 <div><a class="brand" href="#top"><img src="assets/mark.svg" width="36" height="36" alt="">AssayGate</a>
 <p>OmniMesh · <bdi>v0.1.0</bdi> · <bdi>Apache-2.0</bdi></p>
-<small>Internal draft. Working name pending trademark and domain review.</small></div>
-<div><strong>Research desk</strong><a href="walkthrough.html">Sample report</a><a href="index.html#limits">Scope and limits</a><a href="index.html#faq">FAQ</a><a href="https://github.com/QidarSarhan/assaygate">Source code</a><a href="https://github.com/QidarSarhan/assaygate/issues">Report an issue</a></div>
+<small>Research aid · Synthetic demo data</small></div>
+<div><strong>Research desk</strong><a href="walkthrough.html">Sample report</a><a href="#install">Run locally</a><a href="index.html#limits">Scope and limits</a><a href="index.html#faq">FAQ</a><a href="https://github.com/QidarSarhan/assaygate">Source code</a><a href="https://github.com/QidarSarhan/assaygate/issues">Report an issue</a></div>
 <div><strong>Product family</strong>
 <a href="family.html#attestwright">AttestWright</a><a href="family.html#archiveproof">ArchiveProof</a><a href="family.html#amendcash">AmendCash</a></div>
 </div></footer>

@@ -18,24 +18,23 @@
 <header><div class="wrap mast">
 <a class="brand" href="index.html"><img src="../assets/mark.svg" width="39" height="39" alt="">AssayGate</a>
 <nav aria-label="التنقل الرئيسي">
-<a href="index.html#demo">التجربة</a>
-<a href="walkthrough.html">الشرح التطبيقي</a>
-<a href="play/index.html">اللعبة</a>
-<a href="index.html#install">التثبيت</a>
-</nav>
-<a class="locale" href="../walkthrough.html" lang="en" hreflang="en">English</a>
-</div></header>
-<main id="main"><section class="wrap narrow block"><span class="eyebrow">شرح تطبيقي · بيانات خيالية</span>
-<p><a download href="../offline-ar.html">نزّل الشرح للاطّلاع عليه دون اتصال</a></p>
+<a href="index.html#demo">المثال</a>
+<a href="walkthrough.html" aria-current="page">الشرح</a>
+<a href="play/index.html"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M8 5h8c4 0 5 5 6 12 0 3-3 3-5 1l-2-2H9l-2 2c-2 2-5 2-5-1C3 10 4 5 8 5Z"/><path d="M6 10.5h4M8 8.5v4M15 11.5h.1M18 9h.1"/></svg>اللعبة</a>
+</nav><div class="tools"><a class="run" href="index.html#install"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="m4 6 6 6-6 6m9 0h7"/></svg>شغّل محليًا</a>
+<a class="locale" href="../walkthrough.html" lang="en" hreflang="en"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>English</a>
+</div></div></header>
+<main id="main" tabindex="-1"><section class="wrap narrow block"><span class="eyebrow">شرح تطبيقي · بيانات خيالية</span>
+
 <h1>تتبّع مسار الأدلة</h1>
-<p class="lead">هذا هو المثال الخيالي المرفق. نُقل تقرير Markdown المتوقع أدناه من المستودع، ولا تُنفّذ الصفحة أي أوامر.</p>
+<p class="lead">تتبّع الأسطر الستة في المثال المرفق وقارنها بالتقرير الذي أخرجته الأداة. لا تُشغّل هذه الصفحة أي أوامر.</p>
 <pre dir="ltr"><code>python3 -I skills/assaygate/scripts/assaygate.py demo</code></pre>
-<h2>افتح المصدر</h2><p>في ملف <bdi>docs/demo/evidence.json</bdi>، ابدأ عدّ عناصر المصفوفة <bdi>lines</bdi> من 1. تشير الأرقام إلى ترتيب العناصر داخل المصدر، لا إلى أسطر الملف نفسه.</p>
+<p><a download href="../offline-ar.html">نزّل الشرح للاطّلاع عليه دون اتصال</a></p><h2>افتح المصدر</h2><p>في ملف <bdi>docs/demo/evidence.json</bdi>، ابدأ عدّ عناصر المصفوفة <bdi>lines</bdi> من 1. تشير الأرقام إلى ترتيب العناصر داخل المصدر، لا إلى أسطر الملف نفسه.</p>
 <ol class="source" dir="ltr"><li><code>SYNTHETIC-CHAIN SYNTHETIC-TOKEN mint_authority=true</code></li><li><code>SYNTHETIC-CHAIN SYNTHETIC-TOKEN freeze_authority=false</code></li><li><code>SYNTHETIC-CHAIN SYNTHETIC-TOKEN holder_concentration=4720</code></li><li><code>SYNTHETIC-CHAIN SYNTHETIC-TOKEN liquidity_restrictions=restricted</code></li><li><code>SYNTHETIC-CHAIN SYNTHETIC-TOKEN deployer_history=2</code></li><li><code>SYNTHETIC-CHAIN SYNTHETIC-TOKEN paid_visibility=true</code></li></ol>
 <h2>قارن بنود التقرير</h2>
 <p>يفيد السطر 1 بوجود صلاحية إصدار الرموز، ويشير السطر 6 إلى ظهور مدفوع. يظهر البندان في سجل إشارات الخطر. أما السطر 2 فينفي وجود صلاحية التجميد، لذا يوثّق التقرير القيمة من دون إدراجها ضمن الإشارات.</p>
 <p>ابحث عن <bdi>MISSING_OBSERVATION</bdi>. لا توجد ملاحظة لصافي التدفق خلال 24 ساعة. يظلّ البند في جدول الفحص ويُحتسب ضمن البنود غير المُثبتة.</p>
-<h3>تقرير Markdown المتوقع · النص الأصلي للأداة</h3>
+<h3>تقرير Markdown كما تعرضه الأداة</h3>
 <pre dir="ltr" lang="en"><code># Assay Report
 
 **SYNTHETIC**
@@ -77,19 +76,19 @@ As of: 2026-12-12T12:00:00Z
 6 SOURCED / 1 UNPROVEN / 5 reported risk signals
 
 Research record limited to supplied excerpts. Source authenticity, accuracy and completeness are unproven. This is not investment advice.</code></pre>
-<h2>طابق الأعداد</h2>
+<h2>راجِع الحصيلة</h2>
 <pre dir="ltr"><code>python3 -I skills/assaygate/scripts/assaygate.py demo --format json</code></pre>
-<p>قارن <bdi>honesty_ledger</bdi> في تقرير JSON بسطر الأعداد في نهاية التقرير أعلاه. يطابق المقتطف التالي مخرجات JSON للمثال المرفق.</p>
+<p>قارن أعداد البنود في <bdi>honesty_ledger</bdi> بالحصيلة الواردة في نهاية التقرير. هذا المقتطف من مخرجات المثال بصيغة JSON.</p>
 <pre dir="ltr"><code>  "honesty_ledger": {
     "sourced": 6,
     "unproven": 1,
     "reported_risk_signals": 5
   },</code></pre>
-<a href="play/index.html">تدرّب على إيجاد سطر المصدر ↗</a></section></main>
+<a href="play/index.html">تدرّب على إيجاد سطر المصدر</a><p class="files"><a download href="../demo/evidence.json">evidence.json</a> <a download href="../demo/assaygate.md">assaygate.md</a> <a download href="../demo/report.json">report.json</a></p><p class="scope">أداة للمساعدة في البحث. بيانات المثال اصطناعية. لا تنفّذ الأداة صفقات ولا تحتفظ بمفاتيح أو عبارات استرداد، ولا تقدّم نصائح استثمارية أو وعودًا بالربح.</p></section></main>
 <footer><div class="wrap foot">
 <div><a class="brand" href="#top"><img src="../assets/mark.svg" width="36" height="36" alt="">AssayGate</a>
 <p>OmniMesh · <bdi>v0.1.0</bdi> · <bdi>Apache-2.0</bdi></p>
-<small>مسودة داخلية. الاسم مؤقت ريثما تكتمل مراجعة العلامة التجارية والنطاق.</small></div>
+<small>أداة بحثية · بيانات المثال اصطناعية</small></div>
 <div><strong>مكتب البحث</strong><a href="walkthrough.html">نموذج التقرير</a><a href="index.html#limits">النطاق والحدود</a><a href="index.html#faq">أسئلة شائعة</a></div>
 <div><strong>عائلة المنتجات</strong>
 <a href="family.html#attestwright">AttestWright</a><a href="family.html#archiveproof">ArchiveProof</a><a href="family.html#amendcash">AmendCash</a></div>

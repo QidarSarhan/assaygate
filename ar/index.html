@@ -11,10 +11,7 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="../assets/mark.svg">
 <link rel="stylesheet" href="../assets/site.css">
-<link rel="stylesheet" href="../assets/motion-kit.css">
 <script defer src="../assets/site.js"></script>
-<script defer src="../assets/mk-config.js"></script>
-<script defer src="../assets/motion-kit.js"></script>
 <link rel="canonical" href="https://qidarsarhan.github.io/assaygate/ar/">
 <meta property="og:url" content="https://qidarsarhan.github.io/assaygate/ar/">
 <link rel="alternate" hreflang="en" href="https://qidarsarhan.github.io/assaygate/">
@@ -29,64 +26,65 @@
 <header><div class="wrap mast">
 <a class="brand" href="index.html"><img src="../assets/mark.svg" width="39" height="39" alt="">AssayGate</a>
 <nav aria-label="التنقل الرئيسي">
-<a href="index.html#demo">التجربة</a>
-<a href="walkthrough.html">الشرح التطبيقي</a>
-<a href="play/index.html">اللعبة</a>
-<a href="index.html#install">التثبيت</a>
-</nav>
-<a class="locale" href="../index.html" lang="en" hreflang="en">English</a>
-</div></header>
-<main id="main"><section class="hero wrap" id="demo">
-<div><span class="eyebrow">بحث في رمز رقمي واحد</span>
-<h1>تتبّع المعلومة إلى مصدرها<br>أو اكتشف ما ينقصها من <em>أدلة.</em></h1>
-<p class="lead">يحوّل AssayGate ملف JSON محليًا إلى تقرير بحثي. استكشف ثلاثة بنود من المثال أدناه. يعرض التقرير الكامل معرّفات المصادر ونطاقات الأسطر عند تقديمها، ويوضّح أسباب نقص الأدلة.</p>
-<div class="actions"><a class="primary" href="walkthrough.html">تصفّح الشرح التطبيقي <span>↗</span></a><a href="#install">شغّل الأداة محليًا</a></div>
-<p class="note">افتح بند الظهور المدفوع ثم بند صافي التدفق. أيّهما له سطر يمكنك الاستشهاد به؟</p></div>
-<article class="sheet" id="packet">
-<div class="bar"><strong>مكتب الأدلة</strong><span class="stamp">بيانات خيالية</span></div>
-<div class="tabs"><button data-row="0" aria-pressed="true">صلاحية إصدار الرموز</button><button data-row="5" aria-pressed="false">الظهور المدفوع</button><button data-row="6" aria-pressed="false">صافي التدفق خلال 24 ساعة</button></div>
-<div class="readout" aria-live="polite">
-<div class="between"><strong id="status" dir="ltr">SOURCED</strong><bdi id="pointer">SYNTHETIC-SOURCE · 1–1</bdi></div>
-<code id="excerpt" dir="ltr">SYNTHETIC-CHAIN SYNTHETIC-TOKEN mint_authority=true</code>
-<p id="meaning">يفيد الملف بوجود صلاحية لإصدار الرموز. يطابق السطر المشار إليه القيمة المقدّمة.</p></div>
-<button class="toggle" id="change">احذف ملاحظة الإصدار</button>
-<div class="totals" aria-live="polite"><div><b>6</b>موثّق بسطر</div><div><b>1</b>غير مُثبت</div><div><b>5</b>إشارات واردة</div></div>
-<noscript><a href="walkthrough.html">اقرأ المثال النصي</a></noscript></article></section>
-<div class="tint"><section class="wrap block" id="how"><span class="eyebrow">طريقة العمل</span><h2>من المقتطف إلى السجل</h2>
-<div class="grid">
-<div><h3>أعدّ ملف الأدلة</h3><p>اختر رمزًا واحدًا واربط كل ملاحظة بمعرّف المصدر ونطاق الأسطر، بما فيه سطرا البداية والنهاية. احتفظ بالأصول للمراجعة.</p></div>
-<div><h3>تحقّق من التطابق</h3><p>تقارن الأداة الشبكة والرمز والحقل والقيمة بالنص المشار إليه. يظل البند غير مُثبت إذا كان تاريخ المصدر لاحقًا للتقرير أو سبقه بأكثر من 30 يومًا.</p></div>
-<div><h3>راجِع الاستثناءات</h3><p>اقرأ البنود السبعة بصيغة Markdown أو JSON. يعرض سجل مستقل إشارات الخطر الواردة، ويبيّن التقرير مواضع النقص أو التعارض وأسبابها.</p></div>
-</div><a href="play/index.html">تدرّب على مطابقة الأسطر في اللعبة ↗</a></section></div>
-<section class="wrap block split" id="fit"><div><span class="eyebrow">لمن صُمّمت الأداة؟</span><h2>قراءة ثانية لملاحظاتك</h2></div>
-<div><h3>للباحثين المستقلين في الرموز الرقمية</h3><p>عندما تعود إلى التقرير، ستعرف أيّ مقتطف يدعم كل معلومة وأيّ سؤال ما زال يحتاج إلى بحث.</p>
-<h3>متى لا تناسبك؟</h3><p>لا توفّر الأداة مسحًا مباشرًا للشبكة أو لوحة لمتابعة المحافظ أو تقييمًا لمحفظتك الاستثمارية أو توصيات بالتداول.</p></div></section>
-<section class="wrap block" id="strategy"><span class="eyebrow">لوحة الاستراتيجية</span><h2>ما الذي نعطيه الأولوية؟</h2>
-<p>تقدير توضيحي من الفريق لأولويات أسلوبين في البحث. تعبّر المقارنة عن خيارات التصميم ولا تستند إلى قياسات لأداء المنافسين.</p>
-<table><thead><tr><th>الأولوية</th><th>ملاحظات متفرقة</th><th>AssayGate</th></tr></thead><tbody>
-<tr><th scope="row">السياق الحر</th><td>مرتفعة</td><td>منخفضة</td></tr><tr><th scope="row">إحالات دقيقة للأسطر</th><td>متفاوتة</td><td>مرتفعة</td></tr><tr><th scope="row">إظهار الثغرات</th><td>متفاوتة</td><td>مرتفعة</td></tr><tr><th scope="row">فصل الظهور المدفوع</th><td>متفاوتة</td><td>مرتفعة</td></tr>
-</tbody></table></section>
-<div class="dark"><section class="wrap block split" id="limits"><div><span class="eyebrow">حدود الاستخدام</span><h2>للمساعدة في البحث فقط. لا تُعدّ النتائج نصيحة مالية.</h2></div>
-<div><p>لا تنفّذ الأداة صفقات، ولا تحتفظ بمفاتيح أو عبارات استرداد، ولا تقدّم نصائح استثمارية أو توقعات للأسعار. لا تُدرج بيانات الدخول أو ملفات الحسابات المصدّرة.</p><p>تعني SOURCED أن النص المقدّم طابق شروط الفحص. تظل أصالة المصدر ودقته واكتماله غير مُثبتة. تعكس الإشارة قاعدة في التقرير ولا تحسم الحكم على الرمز.</p></div></section></div>
-<section class="wrap block" id="install"><span class="eyebrow">التثبيت والتشغيل المحلي</span><h2>ابدأ بالملف المرفق</h2>
-<p>افتح المجلد الرئيسي لنسخة المنتج المحلية. تحتاج إلى بايثون بإصدار 3.8 أو أحدث ومكتبته القياسية. على ويندوز استخدم <bdi>py -3 -I</bdi> بدلًا من <bdi>python3 -I</bdi>.</p>
-<pre dir="ltr"><code>python3 -I skills/assaygate/scripts/assaygate.py demo
-python3 -I skills/assaygate/scripts/assaygate.py demo --format json</code></pre>
-<p>لتجربة ملفك، استبدل مسار العيّنة بمسار نسبي لملف JSON داخل مجلد العمل. تظهر التقارير في المخرجات القياسية.</p>
-<pre dir="ltr"><code>python3 -I skills/assaygate/scripts/assaygate.py validate examples/sample-token.json --fail-on-unproven
-python3 -I skills/assaygate/scripts/assaygate.py render examples/sample-token.json --format markdown</code></pre>
-<small>لم يُتحقق بعد من الإتاحة العامة أو دعم بيئات الاستضافة.</small></section>
-<section class="wrap block split" id="faq"><h2>أسئلة شائعة</h2><div>
+<a href="index.html#demo" aria-current="page">المثال</a>
+<a href="walkthrough.html">الشرح</a>
+<a href="play/index.html"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M8 5h8c4 0 5 5 6 12 0 3-3 3-5 1l-2-2H9l-2 2c-2 2-5 2-5-1C3 10 4 5 8 5Z"/><path d="M6 10.5h4M8 8.5v4M15 11.5h.1M18 9h.1"/></svg>اللعبة</a>
+</nav><div class="tools"><a class="run" href="index.html#install"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="m4 6 6 6-6 6m9 0h7"/></svg>شغّل محليًا</a>
+<a class="locale" href="../index.html" lang="en" hreflang="en"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>English</a>
+</div></div></header>
+<main id="main" tabindex="-1"><section id="demo">
+<div class="intro wrap">
+<h1>تتبّع المعلومة إلى <span>مصدرها.</span></h1>
+<p>يراجع <bdi>AssayGate</bdi> سبع معلومات عن رمز رقمي واحد في ملف <bdi>JSON</bdi> محلي. <br>اختر بندًا من التقرير لتعرف أيّ سطر يدعمه.</p>
+</div>
+<article class="wrap" id="packet" aria-label="مثال تفاعلي ببيانات اصطناعية">
+<div class="board">
+<section class="report pane">
+<div class="bar"><h2><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8m-8 4h6"/></svg>تقرير الفحص</h2><span class="stamp"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M9 3h6M10 3v6L4 19q-1 2 2 2h12q3 0 2-2L14 9V3M8 14h8"/></svg>بيانات اصطناعية</span></div>
+<div class="rows"><button class="claim" data-row="0" aria-pressed="true" aria-controls="detail" data-note="يفيد السطر الأول بوجود صلاحية لإصدار الرموز." data-source="1"><span class="rowname">صلاحية إصدار الرموز</span><bdi class="state"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>SOURCED</span></bdi></button>
+<button class="claim" data-row="1" aria-pressed="false" aria-controls="detail" data-note="ينفي السطر الثاني وجود صلاحية التجميد. للقيمة سند، ولا تُسجَّل إشارة خطر." data-source="2"><span class="rowname">صلاحية تجميد الرموز</span><bdi class="state"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>SOURCED</span></bdi></button>
+<button class="claim" data-row="2" aria-pressed="false" aria-controls="detail" data-note="يحدّد السطر الثالث حصة أكبر عشرة حائزين بـ٤٧٢٠ نقطة أساس." data-source="3"><span class="rowname">حصة أكبر عشرة حائزين</span><bdi class="state"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>SOURCED</span></bdi></button>
+<button class="claim" data-row="3" aria-pressed="false" aria-controls="detail" data-note="يفيد السطر الرابع بوجود قيود على السيولة." data-source="4"><span class="rowname">قيود السيولة</span><bdi class="state"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>SOURCED</span></bdi></button>
+<button class="claim" data-row="4" aria-pressed="false" aria-controls="detail" data-note="يذكر السطر الخامس أن محاولتَي إطلاق سابقتين باءتا بالفشل." data-source="5"><span class="rowname">محاولات إطلاق فاشلة</span><bdi class="state"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>SOURCED</span></bdi></button>
+<button class="claim gap" data-row="6" aria-pressed="false" aria-controls="detail" data-note="لم يرد في الملف ما يحدّد صافي التدفق خلال ٢٤ ساعة. حتى الصفر يحتاج إلى دليل." data-source="0"><span class="rowname">صافي التدفق خلال ٢٤ ساعة</span><bdi class="state"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="12" r="9" stroke-dasharray="3 3.25"/><path d="M9 12h6"/></svg><span>UNPROVEN</span></bdi></button>
+<button class="claim" data-row="5" aria-pressed="false" aria-controls="detail" data-note="يذكر السطر السادس أن الظهور مدفوع، ولا يورد أي معلومة عن صافي التدفق." data-source="6"><span class="rowname">الظهور المدفوع</span><bdi class="state"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>SOURCED</span></bdi></button></div>
+<div class="totals" aria-live="polite"><span><b>6</b> لها سند</span><span><b>1</b> غير مُثبت</span><span><b>5</b> إشارات خطر</span></div>
+</section>
+<svg id="paths" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"></svg>
+<section class="source-pane pane"><div class="bar"><h2><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M8 4H6a2 2 0 0 0-2 2v4l-2 2 2 2v4a2 2 0 0 0 2 2h2M16 4h2a2 2 0 0 1 2 2v4l2 2-2 2v4a2 2 0 0 1-2 2h-2M12 9v.2m0 5.6v.2"/></svg>مقتطف المصدر</h2><a class="file" dir="ltr" href="../demo/evidence.json" download>evidence.json</a></div>
+<div class="editor" dir="ltr" lang="en">
+<div class="prefix">SYNTHETIC-CHAIN SYNTHETIC-TOKEN</div>
+<div class="line lit" data-line="1"><span>1</span><code>mint_authority<em>=</em><b>true</b></code></div>
+<div class="line" data-line="2"><span>2</span><code>freeze_authority<em>=</em><b>false</b></code></div>
+<div class="line" data-line="3"><span>3</span><code>holder_concentration<em>=</em><b>4720</b></code></div>
+<div class="line" data-line="4"><span>4</span><code>liquidity_restrictions<em>=</em><b>restricted</b></code></div>
+<div class="line" data-line="5"><span>5</span><code>deployer_history<em>=</em><b>2</b></code></div>
+<div class="line" data-line="6"><span>6</span><code>paid_visibility<em>=</em><b>true</b></code></div>
+</div>
+<div id="detail" aria-live="polite" aria-atomic="true"><div class="ref"><bdi id="status">SOURCED</bdi><bdi id="pointer">SYNTHETIC-SOURCE · 1–1</bdi></div>
+<code id="excerpt" dir="ltr">SYNTHETIC-CHAIN SYNTHETIC-TOKEN mint_authority=true</code><p id="meaning">يفيد السطر الأول بوجود صلاحية لإصدار الرموز.</p></div>
+</section></div>
+<div class="board-tools"><button id="change"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg><span>احذف ملاحظة الإصدار</span></button>
+<a href="walkthrough.html"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>اقرأ الشرح التطبيقي</a></div>
+<noscript><a href="walkthrough.html">اقرأ المثال كاملًا</a></noscript></article></section><div class="bodycopy wrap">
+<section class="split" id="how"><div><span class="eyebrow">طريقة العمل</span><h2>متى يكون للبند سند؟</h2><a class="action" href="play/index.html"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M8 5h8c4 0 5 5 6 12 0 3-3 3-5 1l-2-2H9l-2 2c-2 2-5 2-5-1C3 10 4 5 8 5Z"/><path d="M6 10.5h4M8 8.5v4M15 11.5h.1M18 9h.1"/></svg>تدرّب على مطابقة الأسطر</a></div>
+<div class="steps"><article><h3>حدّد موضع الدليل</h3><p>اربط كل ملاحظة بمعرّف المصدر وحدّد سطرَي البداية والنهاية. يبدأ العدّ من أول عنصر في قائمة <bdi>lines</bdi> داخل ذلك المصدر. احتفظ بالأصل لتراجعه لاحقًا.</p></article>
+<article><h3>راجع القيمة والتاريخ</h3><p>تقارن الأداة اسم الشبكة ومعرّف الرمز والحقل والقيمة بالنص المشار إليه. يبقى البند غير مُثبت إذا كان تاريخ المصدر لاحقًا للتقرير أو يسبقه بأكثر من ٣٠ يومًا.</p></article>
+<article id="strategy"><h3>ميّز بين تطابق القيمة وإشارة الخطر</h3><p>تدعم المقتطفات ستة بنود، لكن خمسة منها فقط تظهر في سجل إشارات الخطر. يطابق السطر الثاني الملاحظة التي تنفي وجود صلاحية التجميد. ولا تُسجَّل إشارة خطر إلا إذا كانت القيمة <bdi>true</bdi>.</p></article></div></section>
+<section id="install" class="split"><div><span class="eyebrow">سطر الأوامر</span><h2>جرّب المثال على جهازك</h2><p>افتح المجلد الرئيسي لنسختك من <a href="https://github.com/QidarSarhan/assaygate">مستودع AssayGate</a>. تحتاج إلى بايثون ٣٫٨ أو أحدث ومكتبته القياسية. على ويندوز، استخدم <bdi>py -3 -I</bdi> بدلًا من <bdi>python3 -I</bdi>.</p><a href="walkthrough.html">اطّلع على التقرير الكامل</a></div>
+<div><div class="cmd"><div><strong>تقرير Markdown</strong><button class="copy"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H4a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h10a1 1 0 0 1 1 1v1"/></svg><span>نسخ</span></button></div><pre dir="ltr"><code>python3 -I skills/assaygate/scripts/assaygate.py demo</code></pre></div><div class="cmd"><div><strong>تقرير JSON</strong><button class="copy"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H4a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h10a1 1 0 0 1 1 1v1"/></svg><span>نسخ</span></button></div><pre dir="ltr"><code>python3 -I skills/assaygate/scripts/assaygate.py demo --format json</code></pre></div><details><summary>افحص ملف أدلتك</summary><p>حدّد مسارًا نسبيًا لملف JSON عادي داخل مجلد العمل. احفظه بترميز UTF-8 وبحجم لا يتجاوز ١٢٨ كيبي بايت. تظهر النتائج في المخرج القياسي. لا تُدرج بيانات الدخول.</p><div class="cmd"><div><strong>تحقّق من الملف</strong><button class="copy"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H4a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h10a1 1 0 0 1 1 1v1"/></svg><span>نسخ</span></button></div><pre dir="ltr"><code>python3 -I skills/assaygate/scripts/assaygate.py validate --fail-on-unproven -- examples/sample-token.json</code></pre></div><div class="cmd"><div><strong>اعرض التقرير</strong><button class="copy"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H4a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h10a1 1 0 0 1 1 1v1"/></svg><span>نسخ</span></button></div><pre dir="ltr"><code>python3 -I skills/assaygate/scripts/assaygate.py render --format json -- examples/sample-token.json</code></pre></div></details></div></section>
+<section class="split" id="fit"><div><span class="eyebrow">نطاق الاستخدام</span><h2>للباحثين في الرموز الرقمية</h2></div><div id="limits"><p>أداة للمساعدة في البحث. بيانات المثال اصطناعية. لا تنفّذ الأداة صفقات ولا تحتفظ بمفاتيح أو عبارات استرداد، ولا تقدّم نصائح استثمارية أو وعودًا بالربح.</p><p>تعني <bdi>SOURCED</bdi> أن القيمة تطابق المقتطف وفق شروط التاريخ. لا تتحقق الأداة من أصالة المصدر أو دقته أو اكتماله. تفحص رمزًا واحدًا في كل مرة ولا تتصل بالشبكة.</p></div></section>
+<section class="split" id="faq"><h2>أسئلة شائعة</h2><div>
 <details><summary>هل تفتح الأداة روابط المصادر؟</summary><p>لا. تقرأ المقتطفات المحلية ولا تفتح الروابط أو تدرجها في التقرير.</p></details>
 <details><summary>هل غياب بيانات التدفق يعني أن قيمته صفر؟</summary><p>لا. الصفر قيمة تحتاج إلى دليل. لا يتضمّن الملف الخيالي ملاحظة عن التدفق، لذا تبقى النتيجة غير مُثبتة.</p></details>
 <details><summary>لماذا يُفصل الظهور المدفوع؟</summary><p>للظهور المدفوع بند مستقل، وقد يشترك مع ملاحظات أخرى في المصدر نفسه، ولا يثبت مدى تركّز الحيازات أو صافي التدفق.</p></details>
 <details><summary>ما رموز الخروج عند التحقق؟</summary><p>رمز الإتمام هو 0. عند استخدام <bdi>--fail-on-unproven</bdi> يعيد البرنامج 1 لوجود نقص في الأدلة، و2 عند حدوث خطأ.</p></details>
-</div></section></main>
+</div></section></div></main>
 <footer><div class="wrap foot">
 <div><a class="brand" href="#top"><img src="../assets/mark.svg" width="36" height="36" alt="">AssayGate</a>
 <p>OmniMesh · <bdi>v0.1.0</bdi> · <bdi>Apache-2.0</bdi></p>
-<small>مسودة داخلية. الاسم مؤقت ريثما تكتمل مراجعة العلامة التجارية والنطاق.</small></div>
-<div><strong>مكتب البحث</strong><a href="walkthrough.html">نموذج التقرير</a><a href="index.html#limits">النطاق والحدود</a><a href="index.html#faq">أسئلة شائعة</a><a href="https://github.com/QidarSarhan/assaygate">الشيفرة المصدرية</a><a href="https://github.com/QidarSarhan/assaygate/issues">أبلغ عن مشكلة</a></div>
+<small>أداة بحثية · بيانات المثال اصطناعية</small></div>
+<div><strong>مكتب البحث</strong><a href="walkthrough.html">نموذج التقرير</a><a href="#install">التشغيل المحلي</a><a href="index.html#limits">النطاق والحدود</a><a href="index.html#faq">أسئلة شائعة</a><a href="https://github.com/QidarSarhan/assaygate">الشيفرة المصدرية</a><a href="https://github.com/QidarSarhan/assaygate/issues">أبلغ عن مشكلة</a></div>
 <div><strong>عائلة المنتجات</strong>
 <a href="family.html#attestwright">AttestWright</a><a href="family.html#archiveproof">ArchiveProof</a><a href="family.html#amendcash">AmendCash</a></div>
 </div></footer>

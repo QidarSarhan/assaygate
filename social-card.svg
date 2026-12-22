@@ -1,20 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="title">
 <title id="title">AssayGate · Trace a claim to its source. Fictional research packet.</title>
-<rect width="1200" height="630" fill="#f8f6ee"/>
-<path stroke="#08695f" stroke-width="18" d="M0 9h1200"/>
-<g font-family="Georgia,serif" fill="#182e30">
-<text x="72" y="117" font-size="48" font-weight="bold">AssayGate</text>
-<text x="68" y="285" font-size="85">Trace a claim</text>
-<text x="68" y="381" font-size="85">to its <tspan fill="#08695f" font-style="italic">source.</tspan></text>
-</g>
-<g font-family="Arial,sans-serif" font-size="27" fill="#182e30">
-<text x="72" y="535">Single-token research · Fictional packet</text>
-<rect x="676" y="111" width="458" height="438" fill="#e0dfd4"/>
-<rect x="664" y="99" width="458" height="438" fill="#fffef9" stroke="#a6b5ab"/>
-<path d="M664 99h458" stroke="#08695f" stroke-width="10"/>
-<text x="700" y="170" font-family="monospace" font-size="22">SYNTHETIC-SOURCE</text>
-<path d="M700 198h386M700 304h386M700 408h386" stroke="#a6b5ab"/>
-<text x="700" y="260">Mint authority</text><text x="990" y="260" fill="#08695f">1–1</text>
-<text x="700" y="365">Paid visibility</text><text x="990" y="365" fill="#08695f">6–6</text>
-<text x="700" y="471">Net flow</text><text x="925" y="471" font-weight="bold" font-size="24" fill="#a03f20">UNPROVEN</text>
-</g></svg>
+<rect width="1200" height="630" fill="#f5f2ff"/>
+<g fill="#221c34" font-family="Arial,sans-serif">
+<svg x="64" y="48" width="46" height="46" viewBox="0 0 40 40"><g fill="none" stroke="#633ce4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 32 17 6q3-5 6 0l14 26M11 33l9-17 4 8M19 33h11l-1-2"/></g><circle cx="29" cy="30" r="4" fill="#633ce4"/></svg>
+<text x="122" y="85" font-size="37" font-weight="bold">AssayGate</text>
+<text x="1134" y="82" font-size="24" fill="#625779" text-anchor="end">Synthetic demo</text>
+<text x="63" y="215" font-family="Georgia,serif" font-size="85" letter-spacing="-3">Trace a claim to its <tspan fill="#6236db">source.</tspan></text>
+<rect x="65" y="290" width="454" height="249" rx="20" fill="white" stroke="#ded6f1"/>
+<rect x="66" y="368" width="452" height="72" fill="#eee8ff"/>
+<text x="93" y="343" font-size="27" font-weight="bold">Assay report</text>
+<text x="93" y="413" font-size="25" fill="#5125c8">Mint authority</text>
+<text x="93" y="492" font-size="25">24h net flow</text>
+<rect x="719" y="310" width="419" height="207" rx="19" fill="#262039"/>
+<g font-family="monospace" font-size="21">
+<text x="363" y="413" fill="#5125c8">SOURCED</text><text x="363" y="492" fill="#a3490d">UNPROVEN</text>
+<text x="746" y="369" fill="#d4c8f5">SYNTHETIC-SOURCE</text>
+<rect x="719" y="396" width="419" height="64" fill="#643bdb"/>
+<text x="746" y="435" fill="white">1  mint_authority=true</text>
+</g></g>
+<path fill="none" d="M519 404C619 404 619 428 719 428" stroke="#643bdb" stroke-width="5"/>
+<circle cx="519" cy="404" r="9" fill="#643bdb"/><circle cx="719" cy="428" r="9" fill="#a58aff"/>
+<path d="M519 484h92" stroke="#cb6a2a" stroke-width="4" stroke-dasharray="7 8"/><circle cx="611" cy="484" r="7" fill="#cb6a2a"/></svg>

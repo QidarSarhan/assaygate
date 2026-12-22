@@ -1,0 +1,222 @@
+{
+  "schema_version": 1,
+  "asset": {
+    "chain": "SYNTHETIC-CHAIN",
+    "identifier": "SYNTHETIC-TOKEN"
+  },
+  "as_of": "2026-12-12T12:00:00Z",
+  "synthetic": true,
+  "data_label": "SYNTHETIC",
+  "rubric": [
+    {
+      "check_id": "mint_authority",
+      "label": "Mint authority",
+      "value": true,
+      "status": "SOURCED",
+      "references": [
+        {
+          "source_id": "SYNTHETIC-SOURCE",
+          "start_line": 1,
+          "end_line": 1,
+          "observed_at": "2026-12-12T10:00:00Z",
+          "submitted_value": true,
+          "reason_codes": []
+        }
+      ],
+      "reason_codes": []
+    },
+    {
+      "check_id": "freeze_authority",
+      "label": "Freeze authority",
+      "value": false,
+      "status": "SOURCED",
+      "references": [
+        {
+          "source_id": "SYNTHETIC-SOURCE",
+          "start_line": 2,
+          "end_line": 2,
+          "observed_at": "2026-12-12T10:00:00Z",
+          "submitted_value": false,
+          "reason_codes": []
+        }
+      ],
+      "reason_codes": []
+    },
+    {
+      "check_id": "holder_concentration",
+      "label": "Top 10 holder concentration (bps)",
+      "value": 4720,
+      "status": "SOURCED",
+      "references": [
+        {
+          "source_id": "SYNTHETIC-SOURCE",
+          "start_line": 3,
+          "end_line": 3,
+          "observed_at": "2026-12-12T10:00:00Z",
+          "submitted_value": 4720,
+          "reason_codes": []
+        }
+      ],
+      "reason_codes": []
+    },
+    {
+      "check_id": "liquidity_restrictions",
+      "label": "Liquidity restrictions",
+      "value": "restricted",
+      "status": "SOURCED",
+      "references": [
+        {
+          "source_id": "SYNTHETIC-SOURCE",
+          "start_line": 4,
+          "end_line": 4,
+          "observed_at": "2026-12-12T10:00:00Z",
+          "submitted_value": "restricted",
+          "reason_codes": []
+        }
+      ],
+      "reason_codes": []
+    },
+    {
+      "check_id": "deployer_history",
+      "label": "Reported prior failed launches",
+      "value": 2,
+      "status": "SOURCED",
+      "references": [
+        {
+          "source_id": "SYNTHETIC-SOURCE",
+          "start_line": 5,
+          "end_line": 5,
+          "observed_at": "2026-12-12T10:00:00Z",
+          "submitted_value": 2,
+          "reason_codes": []
+        }
+      ],
+      "reason_codes": []
+    },
+    {
+      "check_id": "reported_flows",
+      "label": "Reported 24h net flow (token base units)",
+      "value": null,
+      "status": "UNPROVEN",
+      "references": [],
+      "reason_codes": [
+        "MISSING_OBSERVATION"
+      ]
+    },
+    {
+      "check_id": "paid_visibility",
+      "label": "Paid visibility",
+      "value": true,
+      "status": "SOURCED",
+      "references": [
+        {
+          "source_id": "SYNTHETIC-SOURCE",
+          "start_line": 6,
+          "end_line": 6,
+          "observed_at": "2026-12-12T10:00:00Z",
+          "submitted_value": true,
+          "reason_codes": []
+        }
+      ],
+      "reason_codes": []
+    }
+  ],
+  "red_flag_ledger": [
+    {
+      "check_id": "mint_authority",
+      "label": "Mint authority",
+      "value": true,
+      "status": "SOURCED",
+      "references": [
+        {
+          "source_id": "SYNTHETIC-SOURCE",
+          "start_line": 1,
+          "end_line": 1,
+          "observed_at": "2026-12-12T10:00:00Z",
+          "submitted_value": true,
+          "reason_codes": []
+        }
+      ],
+      "reason_codes": [],
+      "description": "Reported risk signal"
+    },
+    {
+      "check_id": "holder_concentration",
+      "label": "Top 10 holder concentration (bps)",
+      "value": 4720,
+      "status": "SOURCED",
+      "references": [
+        {
+          "source_id": "SYNTHETIC-SOURCE",
+          "start_line": 3,
+          "end_line": 3,
+          "observed_at": "2026-12-12T10:00:00Z",
+          "submitted_value": 4720,
+          "reason_codes": []
+        }
+      ],
+      "reason_codes": [],
+      "description": "Reported risk signal"
+    },
+    {
+      "check_id": "liquidity_restrictions",
+      "label": "Liquidity restrictions",
+      "value": "restricted",
+      "status": "SOURCED",
+      "references": [
+        {
+          "source_id": "SYNTHETIC-SOURCE",
+          "start_line": 4,
+          "end_line": 4,
+          "observed_at": "2026-12-12T10:00:00Z",
+          "submitted_value": "restricted",
+          "reason_codes": []
+        }
+      ],
+      "reason_codes": [],
+      "description": "Reported risk signal"
+    },
+    {
+      "check_id": "deployer_history",
+      "label": "Reported prior failed launches",
+      "value": 2,
+      "status": "SOURCED",
+      "references": [
+        {
+          "source_id": "SYNTHETIC-SOURCE",
+          "start_line": 5,
+          "end_line": 5,
+          "observed_at": "2026-12-12T10:00:00Z",
+          "submitted_value": 2,
+          "reason_codes": []
+        }
+      ],
+      "reason_codes": [],
+      "description": "Reported risk signal"
+    },
+    {
+      "check_id": "paid_visibility",
+      "label": "Paid visibility",
+      "value": true,
+      "status": "SOURCED",
+      "references": [
+        {
+          "source_id": "SYNTHETIC-SOURCE",
+          "start_line": 6,
+          "end_line": 6,
+          "observed_at": "2026-12-12T10:00:00Z",
+          "submitted_value": true,
+          "reason_codes": []
+        }
+      ],
+      "reason_codes": [],
+      "description": "Reported risk signal"
+    }
+  ],
+  "honesty_ledger": {
+    "sourced": 6,
+    "unproven": 1,
+    "reported_risk_signals": 5
+  },
+  "limits": "Research record limited to supplied excerpts. Source authenticity, accuracy and completeness are unproven. This is not investment advice."
+}

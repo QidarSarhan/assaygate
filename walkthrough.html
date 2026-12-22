@@ -19,23 +19,22 @@
 <a class="brand" href="index.html"><img src="assets/mark.svg" width="39" height="39" alt="">AssayGate</a>
 <nav aria-label="Main">
 <a href="index.html#demo">Demo</a>
-<a href="walkthrough.html">Walkthrough</a>
-<a href="play/index.html">Arcade</a>
-<a href="index.html#install">Install</a>
-</nav>
-<a class="locale" href="ar/walkthrough.html" lang="ar" hreflang="ar">العربية</a>
-</div></header>
-<main id="main"><section class="wrap narrow block"><span class="eyebrow">Synthetic walkthrough · fictional data</span>
-<p><a download href="offline-en.html">Download the offline walkthrough</a></p>
+<a href="walkthrough.html" aria-current="page">Walkthrough</a>
+<a href="play/index.html"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M8 5h8c4 0 5 5 6 12 0 3-3 3-5 1l-2-2H9l-2 2c-2 2-5 2-5-1C3 10 4 5 8 5Z"/><path d="M6 10.5h4M8 8.5v4M15 11.5h.1M18 9h.1"/></svg>Arcade</a>
+</nav><div class="tools"><a class="run" href="index.html#install"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="m4 6 6 6-6 6m9 0h7"/></svg>Run locally</a>
+<a class="locale" href="ar/walkthrough.html" lang="ar" hreflang="ar"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>العربية</a>
+</div></div></header>
+<main id="main" tabindex="-1"><section class="wrap narrow block"><span class="eyebrow">Synthetic walkthrough · fictional data</span>
+
 <h1>Read the evidence trail</h1>
-<p class="lead">This is the bundled fictional example. The expected Markdown below comes from the repository. No command runs on this page.</p>
+<p class="lead">Follow the six excerpt lines through the bundled example. The report below is recorded CLI output. No command runs on this page.</p>
 <pre dir="ltr"><code>python3 -I skills/assaygate/scripts/assaygate.py demo</code></pre>
-<h2>Open the source</h2><p>In <bdi>docs/demo/evidence.json</bdi>, count the entries in the source’s <bdi>lines</bdi> array starting at 1. These numbers refer to entries, not file lines.</p>
+<p><a download href="offline-en.html">Download the offline walkthrough</a></p><h2>Open the source</h2><p>In <bdi>docs/demo/evidence.json</bdi>, count the entries in the source’s <bdi>lines</bdi> array starting at 1. These numbers refer to entries, not file lines.</p>
 <ol class="source" dir="ltr"><li><code>SYNTHETIC-CHAIN SYNTHETIC-TOKEN mint_authority=true</code></li><li><code>SYNTHETIC-CHAIN SYNTHETIC-TOKEN freeze_authority=false</code></li><li><code>SYNTHETIC-CHAIN SYNTHETIC-TOKEN holder_concentration=4720</code></li><li><code>SYNTHETIC-CHAIN SYNTHETIC-TOKEN liquidity_restrictions=restricted</code></li><li><code>SYNTHETIC-CHAIN SYNTHETIC-TOKEN deployer_history=2</code></li><li><code>SYNTHETIC-CHAIN SYNTHETIC-TOKEN paid_visibility=true</code></li></ol>
 <h2>Read across the report</h2>
 <p>Line 1 reports mint authority and line 6 reports paid visibility. Both appear in the Red-Flag Ledger. Line 2 reports a false value for freeze authority. It is sourced but does not trigger that rule.</p>
 <p>Look for <bdi>MISSING_OBSERVATION</bdi>. No observation covers net flow over 24 hours. The missing row stays in the rubric and contributes to the UNPROVEN count.</p>
-<h3>Expected Markdown · original CLI text</h3>
+<h3>Markdown output from the CLI</h3>
 <pre dir="ltr" lang="en"><code># Assay Report
 
 **SYNTHETIC**
@@ -85,11 +84,11 @@ Research record limited to supplied excerpts. Source authenticity, accuracy and 
     "unproven": 1,
     "reported_risk_signals": 5
   },</code></pre>
-<a href="play/index.html">Practice finding a source line ↗</a></section></main>
+<a href="play/index.html">Practice finding a source line</a><p class="files"><a download href="demo/evidence.json">evidence.json</a> <a download href="demo/assaygate.md">assaygate.md</a> <a download href="demo/report.json">report.json</a></p><p class="scope">AssayGate is a research aid. Demo data is synthetic. It never executes trades or holds keys or seed phrases. It offers no investment advice and makes no profit claims.</p></section></main>
 <footer><div class="wrap foot">
 <div><a class="brand" href="#top"><img src="assets/mark.svg" width="36" height="36" alt="">AssayGate</a>
 <p>OmniMesh · <bdi>v0.1.0</bdi> · <bdi>Apache-2.0</bdi></p>
-<small>Internal draft. Working name pending trademark and domain review.</small></div>
+<small>Research aid · Synthetic demo data</small></div>
 <div><strong>Research desk</strong><a href="walkthrough.html">Sample report</a><a href="index.html#limits">Scope and limits</a><a href="index.html#faq">FAQ</a></div>
 <div><strong>Product family</strong>
 <a href="family.html#attestwright">AttestWright</a><a href="family.html#archiveproof">ArchiveProof</a><a href="family.html#amendcash">AmendCash</a></div>
