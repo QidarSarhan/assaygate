@@ -5,6 +5,8 @@
 
 [العربية](README.ar.md) · v0.1.0 · [Apache-2.0](LICENSE)
 
+**See which token claims have a source and which don't.** AssayGate turns one local JSON evidence file into a seven-row report. Each row points to the lines you cited or stays **UNPROVEN**. `SOURCED` means the value matches your excerpt. It doesn't prove the source is authentic.
+
 ## Quick install
 
 ```bash
