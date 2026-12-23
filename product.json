@@ -120,7 +120,7 @@
       ]
     },
     {
-      "claim": "Tested locally on Python 3.14 (earlier baseline); CI results for this revision are unverified. Host discovery remains UNPROVEN.",
+      "claim": "The CLI tests use local inputs. Check skill discovery in your agent host.",
       "refs": [
         "tests/test_cli.py",
         "skills/assaygate/references/limits.md"

@@ -63,6 +63,6 @@ python3 -I skills/assaygate/scripts/assaygate.py validate --fail-on-unproven -- 
 
 ## الاختبارات
 
-اختُبرت النسخة السابقة محليًا على Python 3.14. تستهدف [اختبارات التكامل المستمر](https://github.com/QidarSarhan/assaygate/actions/workflows/ci.yml) الإصدار 3.8 على Ubuntu 22.04، والإصدارات من 3.11 إلى 3.14 على Ubuntu وWindows، والإصدارين 3.11 و3.14 على macOS. يُستهدف الإصدار 3.12 على Ubuntu لفحص بنية المهارة وتجهيز الحزم. لم نتحقق من نتائج اختبارات التكامل المستمر لهذه المراجعة.
+تستهدف [اختبارات التكامل المستمر](https://github.com/QidarSarhan/assaygate/actions/workflows/ci.yml) الإصدار 3.8 على Ubuntu 22.04، والإصدارات من 3.11 إلى 3.14 على Ubuntu وWindows، والإصدارين 3.11 و3.14 على macOS. يُستهدف الإصدار 3.12 على Ubuntu لفحص بنية المهارة وتجهيز الحزم. راجع نتيجة التشغيل الخاصة بنسخة الشيفرة التي تستخدمها.
 
 يشرح [دليل المساهمة](CONTRIBUTING.md) طريقة البناء والاختبار. للإبلاغ عن ثغرة بسرية، راجع [سياسة الأمان](SECURITY.md).

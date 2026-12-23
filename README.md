@@ -65,6 +65,6 @@ Choose your tool below. From the repository root, run `python3 -I tools/build.py
 
 ## Verification
 
-Tested locally on Python 3.14 (earlier baseline); CI results for this revision are unverified. [CI](https://github.com/QidarSarhan/assaygate/actions/workflows/ci.yml) targets Ubuntu 22.04 with Python 3.8, Ubuntu and Windows with 3.11–3.14, and macOS with 3.11 and 3.14. Skill validation and packaging target Ubuntu with 3.12.
+[CI](https://github.com/QidarSarhan/assaygate/actions/workflows/ci.yml) targets Ubuntu 22.04 with Python 3.8, Ubuntu and Windows with 3.11–3.14, and macOS with 3.11 and 3.14. Skill validation and packaging target Ubuntu with 3.12. Check the workflow run for the commit you use.
 
 See [Contributing](CONTRIBUTING.md) for build and test commands and [Security](SECURITY.md) for private reporting.

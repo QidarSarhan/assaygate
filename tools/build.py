@@ -512,7 +512,7 @@ def archive(entries):
 
 
 def build_dist(out):
-    # Explicit inputs keep private evidence, caches and internal notes out.
+    # Package only the listed files to exclude private inputs and caches.
     skill = {rel: read_file(SKILL + rel) for rel in SOURCES + ("agents/openai.yaml", DEMO)}
     extension = {rel: read_file(rel) for rel in ("gemini-extension.json", "GEMINI.md", "LICENSE")}
     extension.update({SKILL + rel: data for rel, data in skill.items()})
